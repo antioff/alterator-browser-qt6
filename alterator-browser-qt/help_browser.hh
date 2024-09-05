@@ -54,6 +54,7 @@ private:
     HelpWidget *help_widget;
     QString help_url;
     int vscroll_position;
+    int max_width;
 };
 
 #endif

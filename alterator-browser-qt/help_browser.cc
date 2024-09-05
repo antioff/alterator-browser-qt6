@@ -4,6 +4,7 @@
 #include <QApplication>
 #include <QFileInfo>
 #include <QDesktopServices>
+#include <QScreen>
 
 #include "browser.hh"
 #include "browser.hh"
@@ -158,6 +159,7 @@ HelpBrowser::HelpBrowser(QObject *parent):
 {
     help_widget = 0;
     vscroll_position = 0;
+    max_width = -1;
 }
 
 HelpBrowser::~HelpBrowser()
@@ -182,6 +184,24 @@ int HelpBrowser::exec()
 	int h = g_browser->height()*0.8;
 	if( w > 400 && h > 300 )
 	    helpw.setMinimumSize(g_browser->width()*0.8, g_browser->height()*0.8);
+	if( max_width < 0 ) {
+		if( !g_browser->haveWindowManager() ) {
+		    QScreen* primary_screen = QGuiApplication::primaryScreen();
+		    if( primary_screen ) {
+			QRect screen_geom  = primary_screen->geometry();
+			int width = screen_geom.width();
+			int height = screen_geom.height();
+			if( width > 100 && height > 100 && width/height >= 2 ) {
+			    max_width = height*2*0.8;
+			}
+		    }
+		}
+		if( max_width < 0 )
+		    max_width = 0;
+	} else {
+	    if( max_width > 100 )
+		helpw.setMaximumWidth(max_width);
+	}
 	helpw.setHelpSource(help_url);
 	helpw.setVerticalScrollPosition(vscroll_position);
 	helpw.exec();
