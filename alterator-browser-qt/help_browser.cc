@@ -198,10 +198,9 @@ int HelpBrowser::exec()
 		}
 		if( max_width < 0 )
 		    max_width = 0;
-	} else {
-	    if( max_width > 100 )
-		helpw.setMaximumWidth(max_width);
 	}
+	if( max_width > 100 )
+	    helpw.setMaximumWidth(max_width);
 	helpw.setHelpSource(help_url);
 	helpw.setVerticalScrollPosition(vscroll_position);
 	helpw.exec();
