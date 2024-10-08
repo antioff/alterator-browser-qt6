@@ -109,6 +109,15 @@ QWidget* WidgetList::qWidgetById(const QString& id)
     return w;
 }
 
+QWidget* WidgetList::qFirst()
+{
+    QWidget *w = 0;
+    alWidget *aw = elements.first();
+    if( aw )
+	w = aw->getWidget();
+    return w;
+}
+
 void WidgetList::add(const QString& id, alWidget* aw)
 {
     if(aw)

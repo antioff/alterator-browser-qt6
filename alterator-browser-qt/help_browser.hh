@@ -7,6 +7,7 @@
 #include <QDialogButtonBox>
 
 #include "popup.hh"
+#include "widgetlist.hh"
 
 class HelpWidget: public Popup
 {
@@ -54,7 +55,6 @@ private:
     HelpWidget *help_widget;
     QString help_url;
     int vscroll_position;
-    int max_width;
 };
 
 #endif

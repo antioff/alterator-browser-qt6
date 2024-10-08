@@ -26,6 +26,7 @@ public:
     QList<alWidget*> alChildrenById(const QString& id);
     alWidget* alWidgetByName(const QString& name);
     QWidget* qWidgetById(const QString& id);
+    QWidget* qFirst();
     QString makeRequestData();
     void destroyLater(const QString& id);
     void destroyAll();
