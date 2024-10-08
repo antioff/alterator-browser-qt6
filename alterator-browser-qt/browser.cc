@@ -709,12 +709,11 @@ alWidget* Browser::onNewRequest(const AlteratorRequestActionAttrs &attr)
 	case WDisplaySize: { new_widget = new alDisplaySize(attr,id,parent_id); break; }
 	case WProxy:
 	case WUnknown:
+	default:
 	{
 	    qDebug("Unknown widget <%s> requested. Make gridbox instead.", g_enums->widgetToStr(attr.value(QStringLiteral("type")).t).data());
 	    new_widget = new alGridBox(attr,id,parent_id);
 	}
-	/* default:
-	    break; */
     }
 
     return new_widget;
