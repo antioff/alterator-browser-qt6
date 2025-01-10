@@ -1,125 +1,117 @@
-#include <iostream>
-#include <QtDebug>
-#include <QTextCodec>
-#include <QTextStream>
-#include <QXmlInputSource>
-#include <QXmlSimpleReader>
-
 #include "sax.hh"
 
-//default Qt's QXmlInputSource uses readAll()
-class alInputSource: public QXmlInputSource
-{
-	qint64 buf_pos, buf_len;
-	QString buf;
-	QTextStream in;
-	bool at_end;
-	
-public:
-	alInputSource():
-	    buf_pos(0),
-	    buf_len(0),
-	    in(stdin, QIODevice::ReadOnly)
-	{
-	    at_end = false;
-	    in.setAutoDetectUnicode(false);
-	    in.setCodec("UTF-8");
-	}
+#include <QTextCodec>
+#include <QTextStream>
+#include <QXmlStreamReader>
+#include <QtDebug>
+#include <iostream>
 
-	void setData(const QString& dat) { buf = dat; }
-        void setData(const QByteArray& dat) { buf = QLatin1String(dat); }
-        QString data() const { return buf; }
-        void reset() { buf_pos = 0; }
-        void fetchData()
-	{
-	    buf_pos = 0;
-	    buf = in.readLine();
-	    buf_len = buf.length();
-	    at_end = in.atEnd();
-	    if( !at_end )
-	    {
-		buf.append(QLatin1Char('\n'));
-		buf_len++;
-	    }
-	}
-        virtual QChar next()
-	{
-	    if(buf_pos >= buf_len) fetchData();
-
-	    if( at_end && buf_pos >= buf_len )
-		return QXmlInputSource::EndOfDocument;
-	    else
-		return buf.at(buf_pos++);
-	}
-};
-
-//sax input handler
-class alHandler : public QXmlDefaultHandler
-{
-    alCommand *command_;
-public:
-    alHandler(): command_(0),request_(new alRequest()) {}
-    bool startElement(const QString &namespaceURI, const QString &localName,
-                      const QString &qName, const QXmlAttributes &attributes);
-    bool endElement(const QString &namespaceURI, const QString &localName,
-                    const QString &qName);
-    bool characters(const QString &str);
-    alRequest *request_;
-};
-
-
-
-bool alHandler::startElement(const QString& /*namespaceURI*/, const QString& /*localName*/,
-                             const QString& qName, const QXmlAttributes& attributes)
-{
-	if (qName == QStringLiteral("auth-answer"))
-	{
-		request_->attrs_ = attributes;
-		return true;
-	}
-	else if (qName == QStringLiteral("command"))
-	{
-		command_ = new alCommand;
-		command_->attrs_ = attributes;
-		return true;
-	}
-	return false;
+void DebugPrint(const alRequest& req) {
+  // attributes
+  std::cerr << "----------------------\n";
+  std::cerr << "attributes: \n";
+  for (int i = 0; i < req.attrs_.length(); ++i) {
+    std::cerr << req.attrs_.at(i).name().toString().toStdString() << " = "
+              << req.attrs_.at(i).value().toString().toStdString() << "\n";
+  }
+  // commands
+  for (const alCommand* command : req.commands_) {
+    if (command != nullptr) {
+      std::cerr << "\ncommand value: " << command->value_.toStdString() << "\n";
+      for (int j = 0; j < command->attrs_.length(); ++j) {
+        std::cerr << command->attrs_.at(j).name().toString().toStdString()
+                  << " = "
+                  << command->attrs_.at(j).value().toString().toStdString()
+                  << "\n";
+      }
+    }
+  }
+  std::cerr << "----------------------\n";
 }
 
-bool alHandler::endElement(const QString& /*namespaceURI*/, const QString& /*localName*/,
-                           const QString& qName)
-{
-	if (qName == QStringLiteral("auth-answer"))
-		return false;
-	else if (qName == QStringLiteral("command"))
-	{
-		request_->commands_.append(command_);
-		command_ = 0;
-		return true;
-	}
-	else return false;
+alRequest readRequest() {
+  alRequest result;
+  QTextStream cinStream(stdin);
+  QString inputString;
+  inputString.reserve(1000);
+  QString line;
+  // default terminator
+  QString root_token = QStringLiteral("</auth-answer>");
+  bool root_token_found = false;
+  while (cinStream.readLineInto(&line) && !line.isEmpty()) {
+    line = line.trimmed();
+    inputString.append(line);
+    // look for terminator tag
+    if (!line.isEmpty() && !root_token_found &&
+        line.front() == QStringLiteral("<").front()) {
+      int pos = line.indexOf(QStringLiteral(" ").front());
+      if (pos > 0) {
+        root_token = QStringLiteral("</") + line.mid(1, pos - 1);
+        root_token_found = true;
+      }
+    }
+    if (line.contains(root_token)) {
+      break;
+    }
+    line.clear();
+  }
+  // std::cerr<<inputString.toStdString()<<"\n";
+  QXmlStreamReader xml_reader(inputString);
+  alCommand* command = nullptr;
+  bool document_end = false;
+  bool element_is_in_progress = false;
+  QString first_elem;
+  while (!xml_reader.atEnd() && !document_end && !xml_reader.hasError()) {
+    QXmlStreamReader::TokenType token = xml_reader.readNext();
+    switch (token) {
+      break;
+      case QXmlStreamReader::StartElement: {
+        const QString xml_name = xml_reader.name().toString();
+        // remember the root element
+        if (first_elem.isEmpty()) {
+          first_elem = xml_name;
+        }
+        if (xml_name == QStringLiteral("command")) {
+          command = new alCommand;
+          command->attrs_ = xml_reader.attributes();
+          element_is_in_progress = true;
+        } else if (xml_name == QStringLiteral("auth-answer")) {
+          result.attrs_ = xml_reader.attributes();
+          element_is_in_progress = true;
+        }
+      } break;
+      case QXmlStreamReader::Characters: {
+        if (!xml_reader.isWhitespace() && command != nullptr &&
+            element_is_in_progress) {
+          command->value_ = xml_reader.text().toString();
+        }
+      } break;
+      case QXmlStreamReader::EndElement: {
+        const QString xml_name = xml_reader.name().toString();
+        if (xml_name == QStringLiteral("command") && command != nullptr) {
+          result.commands_.append(command);
+          command = nullptr;
+          element_is_in_progress = false;
+        }
+        if (xml_name == first_elem) {
+          document_end = true;
+          element_is_in_progress = false;
+        }
+      } break;
+      case QXmlStreamReader::EndDocument:
+        document_end = true;
+        element_is_in_progress = false;
+        break;
+      default:
+        break;
+    }
+  }
+  if (xml_reader.hasError()) {
+    qDebug() << "XML Error:" << xml_reader.errorString();
+  }
+  // DebugPrint(result);
+  return result;
 }
-
-bool alHandler::characters(const QString& str)
-{
-	if (command_) command_->value_ = str;
-	return true;
-}
-
-
-
-alRequest readRequest()
-{
-	QXmlSimpleReader reader;
-	alHandler handler;
-	alInputSource source;
-	reader.setContentHandler(&handler);
-	reader.parse(&source);
-
-	return *(handler.request_);
-}
-
-
 
 #if 0
 int main()

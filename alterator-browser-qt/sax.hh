@@ -2,13 +2,14 @@
 #define QT_BROWSER_SAX_HH
 
 #include <QList>
-#include <QXmlAttributes>
+#include <QXmlStreamAttributes>
+using Attributes_t=QXmlStreamAttributes;
 
 //input command
 struct alCommand
 {
 	QString value_;
-	QXmlAttributes attrs_;
+	Attributes_t attrs_;
 };
 
 //input request
@@ -21,8 +22,9 @@ struct alRequest
 	}
 
 	QList<alCommand*> commands_;
-	QXmlAttributes attrs_;
+	Attributes_t attrs_;
 };
+
 
 alRequest readRequest();
 

@@ -147,8 +147,8 @@ void Connection::run()
 	    alRequest dom = readRequest();
 	    if( ask.flags & AlteratorRequestInit )
 	    {
-		sessionId = dom.attrs_.value(QStringLiteral("session-id"));
-		userId = dom.attrs_.value(QStringLiteral("user"));
+		sessionId = dom.attrs_.value(QStringLiteral("session-id")).toString();
+		userId = dom.attrs_.value(QStringLiteral("user")).toString();
 		//qDebug("session-id=%s", qPrintable(sessionId);
 	    }
 	    parseAnswer(dom, ask.flags);
@@ -190,12 +190,19 @@ void Connection::checkDelayedFinish()
         Q_EMIT startLongRequest();
 }
 
-bool Connection::setRequestActionParamData(QXmlAttributes &xmlattrs, const QString &xmlattrname, AlteratorRequestAction &action, const QString &attrname, AlteratorRequestParamDataType dtype)
+bool Connection::setRequestActionParamData(Attributes_t &xmlattrs, const QString &xmlattrname, AlteratorRequestAction &action, const QString &attrname, AlteratorRequestParamDataType dtype)
 {
-    int pos = xmlattrs.index(xmlattrname);
+   // int pos = xmlattrs.index(xmlattrname);
+    int pos=-1;
+	for (int i=0;i<xmlattrs.length();++i){
+		if (xmlattrs.at(i).name()==xmlattrname){
+			pos=i;
+			break;
+		}
+	}
     if( pos >= 0 )
     {
-	action.attr.insert(attrname, makeRequestParamData(dtype, xmlattrs.value(pos)));
+	action.attr.insert(attrname, makeRequestParamData(dtype, xmlattrs.at(pos).value().toString()));
 	return true;
     }
     else
@@ -256,7 +263,7 @@ AlteratorRequestParamData Connection::makeRequestParamData(AlteratorRequestParam
 
 AlteratorRequestAction Connection::getDocParser(alCommand *cmd)
 {
-	QXmlAttributes e = cmd->attrs_;
+	Attributes_t e = cmd->attrs_;
 	AlteratorRequestAction act;
 	act.action = g_enums->strToRequestAction(e.value(QStringLiteral("action")).toLatin1());
 
@@ -267,30 +274,30 @@ AlteratorRequestAction Connection::getDocParser(alCommand *cmd)
 		int ecount = e.count();
 		for(int i=0; i < ecount; i++)
 		{
-		    if( e.type(i) == QStringLiteral("CDATA") )
-		    {
-			QString name= e.qName(i);
+		    //if( e.type(i) == QStringLiteral("CDATA") )
+		    //{
+			QString name= e.at(i).name().toString();
 			     if( QStringLiteral("type") == name )
-			    act.attr.insert(name, makeRequestParamData(AltReqParamDataType, e.value(i)));
+			    act.attr.insert(name, makeRequestParamData(AltReqParamDataType, e.at(i).value().toString()));
 			else if( QStringLiteral("width") == name )
-			    act.attr.insert(name, makeRequestParamData(AltReqParamDataInt, e.value(i)));
+			    act.attr.insert(name, makeRequestParamData(AltReqParamDataInt, e.at(i).value().toString()));
 			else if( QStringLiteral("height") == name )
-			    act.attr.insert(name, makeRequestParamData(AltReqParamDataInt, e.value(i)));
+			    act.attr.insert(name, makeRequestParamData(AltReqParamDataInt, e.at(i).value().toString()));
 			else if( QStringLiteral("rowspan") == name )
-			    act.attr.insert(name, makeRequestParamData(AltReqParamDataInt, e.value(i)));
+			    act.attr.insert(name, makeRequestParamData(AltReqParamDataInt, e.at(i).value().toString()));
 			else if( QStringLiteral("colspan") == name )
-			    act.attr.insert(name, makeRequestParamData(AltReqParamDataInt, e.value(i)));
+			    act.attr.insert(name, makeRequestParamData(AltReqParamDataInt, e.at(i).value().toString()));
 			else if( QStringLiteral("tab-index") == name )
-			    act.attr.insert(name, makeRequestParamData(AltReqParamDataInt, e.value(i)));
+			    act.attr.insert(name, makeRequestParamData(AltReqParamDataInt, e.at(i).value().toString()));
 			else if( QStringLiteral("columns") == name )
-			    act.attr.insert(name, makeRequestParamData(AltReqParamDataInt, e.value(i)));
+			    act.attr.insert(name, makeRequestParamData(AltReqParamDataInt, e.at(i).value().toString()));
 			else if( QStringLiteral("checked") == name )
-			    act.attr.insert(name, makeRequestParamData(AltReqParamDataBool, e.value(i)));
+			    act.attr.insert(name, makeRequestParamData(AltReqParamDataBool, e.at(i).value().toString()));
 			else if( QStringLiteral("orientation") == name )
-			    act.attr.insert(name, makeRequestParamData(AltReqParamDataOrientation, e.value(i)));
+			    act.attr.insert(name, makeRequestParamData(AltReqParamDataOrientation, e.at(i).value().toString()));
 			else
-			    act.attr.insert(name, makeRequestParamData(AltReqParamDataString, e.value(i)));
-		    }
+			    act.attr.insert(name, makeRequestParamData(AltReqParamDataString, e.at(i).value().toString()));
+		    //}
 		}
 		act.attr.remove(QStringLiteral("action"));
 		act.attr.remove(QStringLiteral("xml:space"));
@@ -363,7 +370,7 @@ AlteratorRequestAction Connection::getDocParser(alCommand *cmd)
 	    }
 	    case AlteratorRequestUnknown:
 	    {
-		qDebug("Unknown alterator request action \"%s\".", qPrintable(e.value(QStringLiteral("action"))));
+		qDebug("Unknown alterator request action \"%s\".", qPrintable(e.value(QStringLiteral("action")).toString()));
 		break;
 	    }
 /*

@@ -118,7 +118,7 @@ private:
     bool is_processing;
 
     AlteratorRequestParamData makeRequestParamData(AlteratorRequestParamDataType type, const QString& str);
-    bool setRequestActionParamData(QXmlAttributes &xmlattrs, const QString &xmlattrname, AlteratorRequestAction &action, const QString &attrname, AlteratorRequestParamDataType dtype);
+    bool setRequestActionParamData(Attributes_t &xmlattrs, const QString &xmlattrname, AlteratorRequestAction &action, const QString &attrname, AlteratorRequestParamDataType dtype);
     void setRequestActionParamString(const QString &value, AlteratorRequestAction &action, const QString &attrname);
     AlteratorRequestAction getDocParser(alCommand *cmd);
     QString makeRequest(const QString& content);
