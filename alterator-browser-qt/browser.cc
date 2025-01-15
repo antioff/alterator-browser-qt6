@@ -7,7 +7,6 @@
 #include <QCursor>
 #include <QSettings>
 #include <QGuiApplication>
-#include <QDesktopWidget>
 #include <QDir>
 #include <QTranslator>
 #include <QLocale>
@@ -34,7 +33,6 @@
 #include <X11/Xlib.h>
 #include <X11/Xatom.h>
 #include <X11/Xutil.h>
-#include <QX11Info>
 #endif
 
 MailBox *mailbox = 0;
@@ -84,7 +82,7 @@ Browser::Browser():
     busy_timer = new QTimer(this);
     busy_timer->setSingleShot(true);
     busy_timer->setInterval(500);
-    connect(busy_timer, SIGNAL(timeout()), this, SLOT(onStopBusySplash()));
+    connect(busy_timer, &QTimer::timeout, this, &Browser::onStopBusySplash);
 
     QString language(QLatin1String(qgetenv("LC_ALL")));
     if( language.isEmpty() )
@@ -149,7 +147,7 @@ Browser::Browser():
 
     help_browser = new HelpBrowser(this);
 
-    connect(QCoreApplication::instance(), SIGNAL(aboutToQuit()), this, SLOT(stop()));
+    connect(QCoreApplication::instance(), &QCoreApplication::aboutToQuit, this, &Browser::stop);
     QTimer::singleShot(0, this, SLOT(start()));
 }
 
@@ -197,13 +195,10 @@ void Browser::start()
     qDebug("Socket path: %s",qPrintable(socketPath));
     mailbox = new MailBox(socketPath, this);
 
-    connect(connection, SIGNAL(alteratorRequests()),
-	    this, SLOT(onAlteratorRequests()));
+    connect(connection, &Connection::alteratorRequests, this, &Browser::onAlteratorRequests);
 
-    connect(connection, SIGNAL(startLongRequest()),
-	    this, SLOT(onStartBusySplash()));
-    connect(connection, SIGNAL(stopLongRequest()),
-	    this, SLOT(onCheckBusySplash()));
+    connect(connection, &Connection::startLongRequest,  this, &Browser::onStartBusySplash);
+    connect(connection, &Connection::stopLongRequest,  this, &Browser::onCheckBusySplash);
 
     connection->init();
 }
@@ -296,12 +291,11 @@ bool Browser::haveWindowManager()
     have_wm = false;
     QString platform_name(qApp->platformName());
     qDebug("QPA platform: %s.", qPrintable(platform_name));
-    if( platform_name == QStringLiteral("xcb")
-	|| platform_name.contains(QStringLiteral("-xcomposite-")) ) {
+    if( auto *x11Application = qGuiApp->nativeInterface<QNativeInterface::QX11Application>() ) {
 	qDebug("X11 QPA platform");
 #ifdef HAVE_X11
-	Display *xdisplay = QX11Info::display();
-	int screen_id = QX11Info::appScreen();
+	Display *xdisplay = x11Application->display();
+	int screen_id = DefaultScreen(xdisplay);
 
 	Window xroot = RootWindow(xdisplay, screen_id);
 	x_redirect_error = false;
@@ -316,11 +310,8 @@ bool Browser::haveWindowManager()
 	else
 	    qDebug("No X11 Window Manager detected");
 #endif
-    } else if( platform_name == QStringLiteral("wayland")
-		|| (platform_name.startsWith(QStringLiteral("wayland"))
-		    && !platform_name.contains(QStringLiteral("-xcomposite-"))) ) {
+    } else if( /* auto *wlApplication = */ qGuiApp->nativeInterface<QNativeInterface::QWaylandApplication>() ) {
 	qDebug("Wayland QPA platform");
-    } else {
     }
     detect_wm_done = true;
     return have_wm;
@@ -407,7 +398,7 @@ void Browser::reloadTranslator(QTranslator** translator, const QString &domain, 
     }
     *translator = new QTranslator(this);
     (*translator)->setObjectName(domain);
-    if( (*translator)->load(QLibraryInfo::location(QLibraryInfo::TranslationsPath) + QStringLiteral("/") + domain + QStringLiteral("_") + language) )
+    if( (*translator)->load(QLibraryInfo::path(QLibraryInfo::TranslationsPath) + QStringLiteral("/") + domain + QStringLiteral("_") + language) )
     {
 	QCoreApplication::installTranslator(*translator);
     }

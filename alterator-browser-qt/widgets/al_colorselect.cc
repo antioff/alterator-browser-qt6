@@ -24,9 +24,9 @@ AColorSelect::AColorSelect(QWidget *parent, const Qt::Orientation):
     lay->addWidget(lineedit);
     lay->addWidget(btn);
 
-    connect(btn, SIGNAL(clicked()), this, SLOT(showDialog()));
-    connect(lineedit, SIGNAL(textEdited(const QString&)), this, SLOT(onUserEdited(const QString&)));
-    connect(lineedit, SIGNAL(editingFinished()), this, SIGNAL(editingFinished()));
+    connect(btn, &QPushButton::clicked, this, &AColorSelect::showDialog);
+    connect(lineedit, &QLineEdit::textEdited, this, &AColorSelect::onUserEdited);
+    connect(lineedit, &QLineEdit::editingFinished, this, &AColorSelect::editingFinished);
 }
 
 AColorSelect::~AColorSelect() {}

@@ -43,10 +43,10 @@ ASpinBox::ASpinBox(QWidget *parent, const Qt::Orientation o):
     setStep(8);
     setValue(0);
 
-    connect(slider, SIGNAL(valueChanged(int)), this, SLOT(onSliderValueChange(int)));
-    connect(slider, SIGNAL(sliderReleased()), this, SLOT(onUserSliderRelease()));
-    connect(spinbox, SIGNAL(valueChanged(int)), this, SLOT(onSpinBoxValueChange(int)));
-    connect(spinbox, SIGNAL(editingFinished()), this, SLOT(onUserSpinBoxRelease()));
+    connect(slider, &QSlider::valueChanged, this, &ASpinBox::onSliderValueChange);
+    connect(slider, &QSlider::sliderReleased, this, &ASpinBox::onUserSliderRelease);
+    connect(spinbox, &QSpinBox::valueChanged, this, &ASpinBox::onSpinBoxValueChange);
+    connect(spinbox, &QSpinBox::editingFinished, this, &ASpinBox::onUserSpinBoxRelease);
 }
 
 ASpinBox::~ASpinBox()

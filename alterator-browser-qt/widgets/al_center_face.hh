@@ -53,7 +53,7 @@ Q_SIGNALS:
     void itemClicked(ACSListItem*);
 
 private Q_SLOTS:
-    void onItemClicked(QWidget*);
+    void onItemClicked(QObject*);
 
 private:
     FlowLayout *lay;

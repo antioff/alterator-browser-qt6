@@ -18,7 +18,7 @@ ACSListItem::ACSListItem(ModuleType type, QWidget *parent):
     QPalette btn_palette = palette();
     btn_palette.setBrush(QPalette::ButtonText, btn_palette.link());
     setPalette(btn_palette);
-    connect(this, SIGNAL(clicked()), this, SLOT(onClicked()));
+    connect(this, &ACSListItem::clicked, this, &ACSListItem::onClicked);
 }
 
 ACSListItem::~ACSListItem()
@@ -59,14 +59,13 @@ ACenterSectionModulesList::ACenterSectionModulesList(QWidget *parent):
 #endif
 
     signal_mapper = new QSignalMapper(this);
-    connect(signal_mapper, SIGNAL(mapped(QWidget*)),
-	this, SLOT(onItemClicked(QWidget*)));
+    connect(signal_mapper, &QSignalMapper::mappedObject, this, &ACenterSectionModulesList::onItemClicked);
 }
 
 ACenterSectionModulesList::~ACenterSectionModulesList()
 {}
 
-void ACenterSectionModulesList::onItemClicked(QWidget *w)
+void ACenterSectionModulesList::onItemClicked(QObject *w)
 {
     ACSListItem *i = qobject_cast<ACSListItem*>(w);
     if(i)
@@ -231,7 +230,7 @@ ACenterFace::ACenterFace(QWidget *parent, const Qt::Orientation o):
     owerview_btn->setSizePolicy(QSizePolicy::Maximum,QSizePolicy::Fixed);
     owerview_btn->setText(tr("Module"));
     owerview_btn->setIcon(getPixmap(QStringLiteral("theme:down")));
-    connect(owerview_btn, SIGNAL(clicked()), this, SLOT(onOwerviewClicked()));
+    connect(owerview_btn, &QToolButton::clicked, this, &ACenterFace::onOwerviewClicked);
 
     QToolButton *help_btn = new QToolButton(this);
     help_btn->setAutoRaise(true);
@@ -239,7 +238,7 @@ ACenterFace::ACenterFace(QWidget *parent, const Qt::Orientation o):
     help_btn->setSizePolicy(QSizePolicy::Maximum,QSizePolicy::Fixed);
     help_btn->setText(tr("Help"));
     help_btn->setIcon(getPixmap(QStringLiteral("theme:help")));
-    connect(help_btn, SIGNAL(clicked()), g_browser, SLOT(showHelp()));
+    connect(help_btn, &QToolButton::clicked, g_browser, &Browser::showHelp);
 
     QToolButton *expert_btn = new QToolButton(this);
     expert_btn->setCheckable(true);
@@ -248,7 +247,7 @@ ACenterFace::ACenterFace(QWidget *parent, const Qt::Orientation o):
     expert_btn->setSizePolicy(QSizePolicy::Maximum,QSizePolicy::Fixed);
     expert_btn->setText(tr("Expert mode"));
     expert_btn->setIcon(getPixmap(QStringLiteral("theme:computer")));
-    connect(expert_btn, SIGNAL(toggled(bool)), this, SLOT(onExpertModeToggled(bool)));
+    connect(expert_btn, &QToolButton::toggled, this, &ACenterFace::onExpertModeToggled);
 
     QToolButton *exit_btn = new QToolButton(this);
     exit_btn->setAutoRaise(true);
@@ -256,7 +255,7 @@ ACenterFace::ACenterFace(QWidget *parent, const Qt::Orientation o):
     exit_btn->setSizePolicy(QSizePolicy::Maximum,QSizePolicy::Fixed);
     exit_btn->setText(tr("Quit"));
     exit_btn->setIcon(getPixmap(QStringLiteral("theme:close")));
-    connect(exit_btn, SIGNAL(clicked()), g_browser, SLOT(quitAppAsk()));
+    connect(exit_btn, &QToolButton::clicked, g_browser, &Browser::quitAppAsk);
 
     sections_widget = new QWidget(this);
     module_widget = new QWidget(this);
@@ -334,10 +333,8 @@ ACenterFace::ACenterFace(QWidget *parent, const Qt::Orientation o):
     setLayout(main_layout);
 
     action_signal_mapper = new QSignalMapper(this);
-    connect(action_signal_mapper, SIGNAL(mapped(const QString &)),
-	this, SIGNAL(actionSelected(const QString &)));
-    connect( this, SIGNAL(actionSelected(const QString&)),
-	this, SLOT(onSelectAction(const QString&)) );
+    connect(action_signal_mapper, &QSignalMapper::mappedString, this, &ACenterFace::actionSelected);
+    connect(this, &ACenterFace::actionSelected, this, &ACenterFace::onSelectAction);
 }
 
 ACenterFace::~ACenterFace()

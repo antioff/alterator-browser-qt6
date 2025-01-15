@@ -36,7 +36,7 @@ void alRadio::registerEvent(const QString& name)
 	wnd_->setEventRegistered(id_, BrowserEventChanged);
 
     if( wnd_->eventRegistered(BrowserEventToggled) || wnd_->eventRegistered(BrowserEventChanged) )
-	connect(wnd_, SIGNAL(toggled(bool)), wnd_, SLOT(onToggle(bool)));
+	connect(wnd_, &ARadio::toggled, wnd_, &ARadio::onToggle);
 }
 
 QString alRadio::postData() const

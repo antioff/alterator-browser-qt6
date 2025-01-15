@@ -4,6 +4,7 @@
 #include <libudev.h>
 
 #include <QApplication>
+#include <QFile>
 #include "browser.hh"
 #include "enums.hh"
 
@@ -121,8 +122,6 @@ int main(int argc,char **argv)
 	    pidfile.close();
 
 	    Q_INIT_RESOURCE(images);
-	    QGuiApplication::setAttribute(Qt::AA_EnableHighDpiScaling);
-	    QGuiApplication::setAttribute(Qt::AA_UseHighDpiPixmaps);
 	    QApplication app(argc, argv);
 	    app.setWindowIcon(QIcon::fromTheme(QStringLiteral("custom-vendor-logo"), QIcon::fromTheme(QStringLiteral("basealt"))));
 
@@ -137,7 +136,7 @@ int main(int argc,char **argv)
 	    }
 #if 0
 	    app.watchUnixSignal(SIGUSR1, true);
-	    QObject::connect(QCoreApplication::instance(), SIGNAL(unixSignal(int)), g_browser, SLOT(onUnixSignal(int)));
+	    QObject::connect(QCoreApplication::instance(), &QCoreApplication::unixSignal, g_browser, &Browser::onUnixSignal);
 #else
             struct sigaction sa;
             sigemptyset(&(sa.sa_mask));

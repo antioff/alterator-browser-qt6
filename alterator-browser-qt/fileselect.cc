@@ -16,7 +16,7 @@ FileSelect::FileSelect(QWidget *parent, const QString &title, const QString &dir
     QVBoxLayout *vlayout = new QVBoxLayout(view());
     vlayout->addWidget(file_dialog);
 
-    connect(file_dialog, SIGNAL(filesSelected(const QStringList&)), this, SLOT(onSelectFiles(const QStringList&)));
+    connect(file_dialog, &QFileDialog::filesSelected, this, &FileSelect::onSelectFiles);
 }
 
 FileSelect::~FileSelect()

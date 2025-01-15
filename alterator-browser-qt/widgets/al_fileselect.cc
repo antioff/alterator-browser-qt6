@@ -17,9 +17,9 @@ AFileSelect::AFileSelect(QWidget *parent, const Qt::Orientation):
     lay->addWidget(lineedit);
     lay->addWidget(btn);
 
-    connect(btn, SIGNAL(clicked()), this, SLOT(showDialog()));
-    connect(lineedit, SIGNAL(textEdited(const QString&)), this, SLOT(onUserEdited(const QString&)));
-    connect(lineedit, SIGNAL(editingFinished()), this, SIGNAL(editingFinished()));
+    connect(btn, &QPushButton::clicked, this, &AFileSelect::showDialog);
+    connect(lineedit, &QLineEdit::textEdited, this, &AFileSelect::onUserEdited);
+    connect(lineedit, &QLineEdit::editingFinished, this, &AFileSelect::editingFinished);
 }
 
 AFileSelect::~AFileSelect() {}

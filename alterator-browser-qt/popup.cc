@@ -55,7 +55,7 @@ Popup::Popup(QWidget *parent, bool title, bool winexpand, bool winclose, bool wi
 	win_shrink->setFixedSize(16,16);
 	win_shrink->setIcon(QApplication::style()->standardIcon(QStyle::SP_TitleBarMinButton));
 	header_layout->addWidget(win_shrink);
-	connect(win_shrink, SIGNAL(clicked()), this, SLOT(onWinShrinkClicked()));
+	connect(win_shrink, &QToolButton::clicked, this, &Popup::onWinShrinkClicked);
     }
 
     if( has_winexpand )
@@ -66,7 +66,7 @@ Popup::Popup(QWidget *parent, bool title, bool winexpand, bool winclose, bool wi
 	win_expand->setFixedSize(16,16);
 	win_expand->setIcon(QApplication::style()->standardIcon(QStyle::SP_TitleBarMaxButton));
 	header_layout->addWidget(win_expand);
-	connect(win_expand, SIGNAL(clicked()), this, SLOT(onWinExpandClicked()));
+	connect(win_expand, &QToolButton::clicked, this, &Popup::onWinExpandClicked);
     }
 #endif
 
@@ -82,7 +82,7 @@ Popup::Popup(QWidget *parent, bool title, bool winexpand, bool winclose, bool wi
 	else
 	    win_close->setIcon(ico);
 	header_layout->addWidget(win_close);
-	connect(win_close, SIGNAL(clicked()), this, SLOT(onWinCloseClicked()));
+	connect(win_close, &QToolButton::clicked, this, &Popup::onWinCloseClicked);
     }
 }
 

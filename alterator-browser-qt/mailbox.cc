@@ -1,3 +1,5 @@
+#include <QFile>
+
 #include "mailbox.hh"
 
 #include "utils.hh"
@@ -50,7 +52,7 @@ MailBox::MailBox(const QString& path, QObject *parent):
 	g_browser->quitAppError(errorString());
     }
 
-    QObject::connect(this, SIGNAL(newConnection(int)), this, SLOT(onNewConnection(int)));
+    QObject::connect(this, &MailBox::newConnection, this, &MailBox::onNewConnection);
 }
 
 MailBox::~MailBox()
@@ -65,9 +67,9 @@ void MailBox::onNewConnection(int fd)
 	localsock->setSocketDescriptor(fd, QLocalSocket::ConnectedState, QIODevice::ReadOnly);
 
 	MbSocketNotifier *notifier = new MbSocketNotifier(fd, QSocketNotifier::Read, localsock);
-	connect(notifier, SIGNAL(activated(int)), this, SLOT(readMessage(int)));
-	connect(localsock, SIGNAL(disconnected()), notifier, SLOT(disable()));
-	connect(localsock, SIGNAL(disconnected()), localsock, SLOT(deleteLater()));
+	connect(notifier, &MbSocketNotifier::activated, this, &MailBox::readMessage);
+	connect(localsock, &QLocalSocket::disconnected, notifier, &MbSocketNotifier::disable);
+	connect(localsock, &QLocalSocket::disconnected, localsock, &MbSocketNotifier::deleteLater);
 }
 
 void MailBox::readMessage(int fd)
@@ -77,7 +79,7 @@ void MailBox::readMessage(int fd)
     {
 	QString msgremain;
 	QTextStream fs(fl,QIODevice::ReadOnly);
-	fs.setCodec("UTF-8");
+	fs.setEncoding(QStringConverter::Utf8);
 	do {
 	    QString msgdata(msgremain);
 	    msgdata.append(fs.readLine(1024));

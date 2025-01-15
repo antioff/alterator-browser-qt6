@@ -26,14 +26,19 @@ Connection::Connection(QObject *parent):
     islong_timer = new QTimer(this);
     islong_timer->setSingleShot(true);
     islong_timer->setInterval(500);
-    connect(islong_timer, SIGNAL(timeout()), this, SLOT(checkDelayedFinish()));
-    connect(this, SIGNAL(startProcessing()), islong_timer, SLOT(start()));
+    connect(islong_timer, &QTimer::timeout, this, &Connection::checkDelayedFinish);
+    connect(this, &Connection::startProcessing, this, &Connection::restartIsLongTimer);
 
-    connect(QCoreApplication::instance(), SIGNAL(aboutToQuit()), this, SLOT(prepareQuit()));
+    connect(QCoreApplication::instance(), &QCoreApplication::aboutToQuit, this, &Connection::prepareQuit);
 }
 
 Connection::~Connection()
 {
+}
+
+void Connection::restartIsLongTimer()
+{
+    islong_timer->start();
 }
 
 void Connection::init()

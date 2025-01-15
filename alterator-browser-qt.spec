@@ -6,11 +6,11 @@
 %define alternatives_ver %{get_version alternatives}
 %define alterator_cfg %_sysconfdir/alterator
 
-%define bin_name alterator-browser-qt5
+%define bin_name alterator-browser-qt6
 %define raw_name alterator-browser-qt
 
 Name: %bin_name
-Version: 3.4.25
+Version: 3.5.0
 Release: alt1
 
 Source:%name-%version.tar
@@ -18,12 +18,11 @@ Source:%name-%version.tar
 Summary: Qt GUI interface driver for Alterator
 License: GPL
 Group: System/Configuration/Other
-Packager: Sergey V Turchin <zerg at altlinux dot org>
 
 Requires(post,preun): alternatives >= 0.2
-Requires: qt5-translations
-Requires: qt5-virtualkeyboard
-Requires: qt5-svg
+Requires: qt6-translations
+Requires: qt6-virtualkeyboard
+Requires: qt6-svg
 Requires: /usr/bin/xdg-open
 Requires: alterator-browser-gui-common
 Requires: alterator-common >= 2.9-alt0.14
@@ -37,36 +36,38 @@ Provides: alterator-browser-qt = %version-%release
 Obsoletes: alterator-browser-qt < %version-%release
 Provides: alterator-browser-qt4 = %version-%release
 Obsoletes: alterator-browser-qt4 < %version-%release
+#Provides: alterator-browser-qt5 = %version-%release
+#Obsoletes: alterator-browser-qt5 < %version-%release
 Obsoletes: alterator-look-qt
 
 BuildRequires: libalternatives-devel
 BuildRequires: libudev-devel
-BuildRequires: qt5-base-devel qt5-x11extras-devel qt5-tools
+BuildRequires: qt6-base-devel qt6-tools
 
 %description
 Qt GUI interface driver for Alterator.
 
 %prep
 %setup -q
-%qmake_qt5
+%qmake_qt6
 
 %build
 %make_build
-lrelease-qt5 %raw_name.pro
+lrelease-qt6 %raw_name.pro
 
 %install
-%installqt5
+%install_qt6
 mv  %buildroot/%_bindir/%raw_name %buildroot/%_bindir/%bin_name
 
 # translations
-mkdir -p %buildroot/%_qt5_translationdir
-install -m 0644 translations/*.qm %buildroot/%_qt5_translationdir/
+mkdir -p %buildroot/%_qt6_translationdir
+install -m 0644 translations/*.qm %buildroot/%_qt6_translationdir/
 
 mkdir -p %buildroot/%_altdir
 cat >%buildroot/%_altdir/%name <<__EOF__
-%_bindir/alterator-browser-x11	%_bindir/%bin_name 10
-%_bindir/%raw_name	%_bindir/%bin_name 10
-%_bindir/qtbrowser	%_bindir/%bin_name 10
+%_bindir/alterator-browser-x11	%_bindir/%bin_name 1
+%_bindir/%raw_name	%_bindir/%bin_name 1
+%_bindir/qtbrowser	%_bindir/%bin_name 1
 __EOF__
 
 #mkdir -p %buildroot/%alterator_cfg
@@ -84,6 +85,9 @@ __EOF__
 
 
 %changelog
+* Thu Jan 16 2025 Sergey V Turchin <zerg at altlinux dot org> 3.5.0-alt1
+- port to Qt6
+
 * Tue Jan 14 2025 Sergey V Turchin <zerg at altlinux dot org> 3.4.25-alt1
 - fix using internal mailbox with new xml parser (thanks proskur@alt)
 

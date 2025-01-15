@@ -25,7 +25,7 @@ private:
 	bool text_changed_;
 private Q_SLOTS:
 	void onTextChange(const QString&);
-	void onActivate(const QString&);
+	void onActivate(int);
 };
 
 class alComboBox: public alWidgetPre<AComboBox>

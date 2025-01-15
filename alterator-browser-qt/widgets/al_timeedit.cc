@@ -242,10 +242,10 @@ ATimeEdit::ATimeEdit(QWidget *parent, const Qt::Orientation):
     time_edit_focus = new TimeEditFocusEventHandler(this);
     time_edit->installEventFilter(time_edit_focus);
 
-    connect(time_edit, SIGNAL(timeChanged(const QTime&)), this, SLOT(onChange(const QTime&)));
-    connect(time_edit, SIGNAL(editingFinished()), this, SIGNAL(changed()));
-    connect(time_edit_focus, SIGNAL(focusIn()), this, SLOT(onFocusIn()));
-    connect(time_edit_focus, SIGNAL(focusOut()), this, SLOT(onFocusOut()));
+    connect(time_edit, &QTimeEdit::timeChanged, this, &ATimeEdit::onChange);
+    connect(time_edit, &QTimeEdit::editingFinished, this, &ATimeEdit::changed);
+    connect(time_edit_focus, &TimeEditFocusEventHandler::focusIn, this, &ATimeEdit::onFocusIn);
+    connect(time_edit_focus, &TimeEditFocusEventHandler::focusOut, this, &ATimeEdit::onFocusOut);
 
     setFocusProxy(time_edit);
 

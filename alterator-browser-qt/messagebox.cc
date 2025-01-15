@@ -90,7 +90,7 @@ MessageBox::MessageBox(
 
     setPopupTitle(title);
 
-    connect(buttonbox, SIGNAL(clicked(QAbstractButton*)), this, SLOT(onButtonPressed(QAbstractButton*)));
+    connect(buttonbox, &QDialogButtonBox::clicked, this, &MessageBox::onButtonPressed);
 }
 
 MessageBox::~MessageBox()

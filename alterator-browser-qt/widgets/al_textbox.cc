@@ -22,8 +22,8 @@ ATextBox::ATextBox(QWidget *parent, const Qt::Orientation):
     edit->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
     edit->setOpenExternalLinks(false);
     edit->setOpenLinks(false);
-    connect( edit, SIGNAL( anchorClicked(const QUrl&) ), this, SLOT( execLink( const QUrl& ) ) );
-    connect(edit, SIGNAL(textChanged()), this, SIGNAL(textEdited()));
+    connect(edit, &QTextBrowser::anchorClicked, this, &ATextBox::execLink);
+    connect(edit, &QTextBrowser::textChanged, this, &ATextBox::textEdited);
 
     layout_ = new QHBoxLayout(this);
     layout_->setContentsMargins(0,0,0,0);

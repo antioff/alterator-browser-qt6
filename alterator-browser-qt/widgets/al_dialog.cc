@@ -67,8 +67,8 @@ ADialog::ADialog(QWidget *parent, const Qt::Orientation orient):
     main_layout->addWidget(scroll, 0, 0);
     main_layout->addWidget(btnbox, 1, 0);
 
-    connect(btnbox, SIGNAL(clicked(QAbstractButton*)), this, SLOT(onButtonClicked(QAbstractButton*)));
-    connect(this, SIGNAL(finished(int)), this, SLOT(onFinish(int)));
+    connect(btnbox, &QDialogButtonBox::clicked, this, &ADialog::onButtonClicked);
+    connect(this, &ADialog::finished, this, &ADialog::onFinish);
 }
 
 ADialog::~ADialog()

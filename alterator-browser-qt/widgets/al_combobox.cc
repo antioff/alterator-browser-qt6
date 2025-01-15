@@ -10,10 +10,8 @@ AComboBox::AComboBox(QWidget *parent, const Qt::Orientation):
     text_changed_ = false;
     setSizeAdjustPolicy(QComboBox::AdjustToContents);
 
-    connect(this, SIGNAL(editTextChanged(const QString&)),
-	this, SLOT(onTextChange(const QString&)));
-    connect(this, SIGNAL(activated(const QString&)),
-	this, SLOT(onActivate(const QString&)));
+    connect(this, &AComboBox::editTextChanged, this, &AComboBox::onTextChange);
+    connect(this, &AComboBox::activated, this, &AComboBox::onActivate);
 
     view()->installEventFilter(new PrintFilter(this));
 }
@@ -57,7 +55,7 @@ void AComboBox::onTextChange(const QString&)
     text_changed_ = true;
 }
 
-void AComboBox::onActivate(const QString&)
+void AComboBox::onActivate(int)
 {
     text_changed_ = false;
     Q_EMIT editingFinished();

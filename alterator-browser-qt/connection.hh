@@ -105,6 +105,7 @@ Q_SIGNALS:
 private Q_SLOTS:
     void checkDelayedFinish();
     void prepareQuit();
+    void restartIsLongTimer();
 
 private:
     AlteratorAskList asks;

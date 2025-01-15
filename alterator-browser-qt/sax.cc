@@ -1,6 +1,5 @@
 #include "sax.hh"
 
-#include <QTextCodec>
 #include <QTextStream>
 #include <QXmlStreamReader>
 #include <QtDebug>

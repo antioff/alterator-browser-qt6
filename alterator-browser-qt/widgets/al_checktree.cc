@@ -27,14 +27,14 @@ ACheckTree::ACheckTree(QWidget *parent, const Qt::Orientation):
     setSelectionBehavior(QAbstractItemView::SelectRows);
 
     // Connect to changed signal
-    connect(this, SIGNAL(itemChanged(QTreeWidgetItem*, int)), this, SLOT(onChange(QTreeWidgetItem*, int)));
+    connect(this, &ACheckTree::itemChanged, this, &ACheckTree::onChange);
     // Connect to selected signal
-    connect(this, SIGNAL(itemSelectionChanged()), this, SLOT(onSelect()));
+    connect(this, &ACheckTree::itemSelectionChanged, this, &ACheckTree::onSelect);
     // Connect to expand signal
-    connect(this, SIGNAL(itemExpanded(QTreeWidgetItem *)), this, SLOT(onExpand(QTreeWidgetItem *)));
+    connect(this, &ACheckTree::itemExpanded, this, &ACheckTree::onExpand);
 
-    connect(m_changed_timer, SIGNAL(timeout()), this, SLOT(onChangeDeferred()));
-    connect(m_selected_timer, SIGNAL(timeout()), this, SLOT(onSelectDeferred()));
+    connect(m_changed_timer, &QTimer::timeout, this, &ACheckTree::onChangeDeferred);
+    connect(m_selected_timer, &QTimer::timeout, this, &ACheckTree::onSelectDeferred);
 
     // Set initial states
     processed_parents = false;
@@ -60,7 +60,7 @@ void ACheckTree::addRow(const QStringList &data)
 	item->setData(0, ACHECKTREE_ID_ROLE, QVariant(item_id));
 
     // Set default state
-    item->setFlags(item->flags() | Qt::ItemIsTristate);
+    item->setFlags(item->flags() | Qt::ItemIsAutoTristate);
     item->setCheckState(0, Qt::Unchecked);
     item->setExpanded(false);
 

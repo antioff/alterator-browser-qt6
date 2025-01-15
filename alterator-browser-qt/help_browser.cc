@@ -49,10 +49,9 @@ HelpWidget::HelpWidget(QWidget *parent):
     menu_help->addAction(QApplication::style()->standardIcon(QStyle::SP_TitleBarMenuButton), tr("About Qt"), QApplication::instance(), SLOT(aboutQt()));
     gridLayout->setMenuBar(menu_bar);
 
-    connect(buttonBox, SIGNAL(clicked(QAbstractButton*)), this, SLOT(onButtonPressed(QAbstractButton*)));
-    connect(textBrowser, SIGNAL(anchorClicked(const QUrl&)),
-	    this, SLOT(execLink(const QUrl&)));
-    connect(buttonBox, SIGNAL(clicked(QAbstractButton*)), this, SLOT(onButtonPressed(QAbstractButton*)));
+    connect(buttonBox, &QDialogButtonBox::clicked, this, &HelpWidget::onButtonPressed);
+    connect(textBrowser, &QTextBrowser::anchorClicked, this, &HelpWidget::execLink);
+    connect(buttonBox, &QDialogButtonBox::clicked, this, &HelpWidget::onButtonPressed);
 }
 
 HelpWidget::~HelpWidget() {}

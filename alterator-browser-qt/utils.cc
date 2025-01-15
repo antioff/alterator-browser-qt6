@@ -3,13 +3,10 @@
 
 #include <QApplication>
 #include <QPainter>
-#include <QDesktopWidget>
 #include <QFileInfo>
 #include <QProcess>
 #include <QDesktopServices>
-#if QT_VERSION >= QT_VERSION_CHECK(5,10,0)
 #include <QRandomGenerator>
-#endif
 
 #include "messagebox.hh"
 #include "browser.hh"
@@ -166,11 +163,11 @@ void fixWmlessPopup(QWidget *widget)
 
 void fixWmlessPopupWindow(QWidget *widget)
 {
-    QDesktopWidget *xparent = QApplication::desktop();
-    int x = (xparent->width() - widget->width()) / 2;
+    QRect xparent = QGuiApplication::primaryScreen()->geometry();
+    int x = (xparent.width() - widget->width()) / 2;
     if( x < 0 )
 	x = 0;
-    int y = (xparent->height() - widget->height()) / 2;
+    int y = (xparent.height() - widget->height()) / 2;
     if( y < 0 )
 	y = 0;
     widget->move(x, y);
@@ -260,11 +257,7 @@ QString getRandomString(int sz)
     QString result;
     int index = 0;
     for( int i = 0; i < sz; i++ ) {
-#if QT_VERSION >= QT_VERSION_CHECK(5,10,0)
 	index = QRandomGenerator::global()->generate() % dict.size();
-#else
-	index = qrand() % dict.size();
-#endif
 	result.append(QLatin1Char(dict.at(index)));
     }
     return result;

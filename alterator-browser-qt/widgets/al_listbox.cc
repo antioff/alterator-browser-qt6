@@ -34,7 +34,7 @@ AListBox::AListBox(QWidget *parent, const Qt::Orientation):
     setIndentation(0);
     setSortingEnabled(false);
 
-    connect(this, SIGNAL(itemSelectionChanged()), this, SLOT(onSelectionChanged())) ;
+    connect(this, &AListBox::itemSelectionChanged, this, &AListBox::onSelectionChanged) ;
 }
 
 AListBox::~AListBox()

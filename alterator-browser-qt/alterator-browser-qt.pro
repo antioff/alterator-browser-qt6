@@ -11,7 +11,7 @@ RPM_SPECSDIR=$$TOPDIR
 RPM_SRPMSDIR=$$RPM_TOPDIR/SRPMS
 
 TEMPLATE = app
-QT += widgets xml network x11extras
+QT += gui widgets xml network
 #CONFIG += no_keywords
 CONFIG += debug
 DEFINES += HAVE_X11 PROGRAM_VERSION=\'\"$$VERSION\"\'

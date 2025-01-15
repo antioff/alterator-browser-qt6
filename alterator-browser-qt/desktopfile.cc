@@ -6,7 +6,6 @@
 DesktopFile::DesktopFile(QObject *parent, const QString &path):
     QSettings(path, QSettings::IniFormat, parent)
 {
-    setIniCodec("UTF-8");
     m_lng = g_browser->shortLang();
     beginGroup(QStringLiteral("Desktop Entry"));
     m_name = translatedValue(QStringLiteral("Name")).toString();

@@ -419,7 +419,7 @@ void alWidget::setWndObject(QObject *wnd)
     {
 	o_wnd_ = wnd;
 	wnd_destroyed = false;
-	connect(o_wnd_, SIGNAL(destroyed(QObject*)), this, SLOT(onWndDestroyed(QObject*)));
+	connect(o_wnd_, &QObject::destroyed, this, &alWidget::onWndDestroyed);
     }
 }
 
