@@ -112,7 +112,7 @@ QWidget* WidgetList::qWidgetById(const QString& id)
 QWidget* WidgetList::qFirst()
 {
     QWidget *w = 0;
-    alWidget *aw = elements.first();
+    alWidget *aw = elements.isEmpty()? nullptr: elements.first();
     if( aw )
 	w = aw->getWidget();
     return w;
