@@ -960,42 +960,29 @@ void Browser::loadBranding()
 	}
 
 	// set palette
-	QStringList strlist;
-	int i;
 	QPalette pal(Qt::black);
 	int groupCount = 0;
-	key = QStringLiteral("Palette/active");
-	if( !keys.contains(key) ) {
-	    key = QStringLiteral("palette/active");
-	}
-	strlist = settings.value(key).toStringList();
-	if (strlist.count() == QPalette::NColorRoles)
-	{
-	    ++groupCount;
-	    for (i = 0; i < QPalette::NColorRoles; i++)
-		pal.setColor(QPalette::Active, (QPalette::ColorRole) i, QColor(strlist[i]));
-	}
-	key = QStringLiteral("Palette/inactive");
-	if( !keys.contains(key) ) {
-	    key = QStringLiteral("palette/inactive");
-	}
-	strlist = settings.value(key).toStringList();
-	if (strlist.count() == QPalette::NColorRoles)
-	{
-	    ++groupCount;
-	    for (i = 0; i < QPalette::NColorRoles; i++)
-		pal.setColor(QPalette::Inactive, (QPalette::ColorRole) i, QColor(strlist[i]));
-	}
-	key = QStringLiteral("Palette/disabled");
-	if( !keys.contains(key) ) {
-	    key = QStringLiteral("palette/disabled");
-	}
-	strlist = settings.value(key).toStringList();
-	if(strlist.count() == QPalette::NColorRoles)
-	{
-	    ++groupCount;
-	    for (i = 0; i < QPalette::NColorRoles; i++)
-	    pal.setColor(QPalette::Disabled, (QPalette::ColorRole) i, QColor(strlist[i]));
+	QHash<QString,QPalette::ColorGroup> in_opts({{QStringLiteral("Palette/active"),   QPalette::Active},
+						     {QStringLiteral("Palette/inactive"), QPalette::Inactive},
+						     {QStringLiteral("Palette/disabled"), QPalette::Disabled}});
+	QHashIterator<QString,QPalette::ColorGroup> i_opt(in_opts);
+	while( i_opt.hasNext()  ) {
+	    i_opt.next();
+	    QString parm = i_opt.key();
+	    if( !keys.contains(parm) ) {
+		parm = parm.toLower();
+	    }
+	    QStringList colors = settings.value(parm).toStringList();
+	    if (colors.count() < QPalette::NColorRoles) {
+		// add one fake color for probably Qt5 pallette to fit Qt6 palette
+		colors << QStringLiteral("#ff0000");
+	    }
+	    if (colors.count() >= QPalette::NColorRoles)
+	    {
+		++groupCount;
+		for (int i = 0; i < qMin(colors.count(), (int)QPalette::NColorRoles); i++)
+		    pal.setColor(i_opt.value(), (QPalette::ColorRole) i, QColor(colors[i]));
+	    }
 	}
 	if( groupCount == QPalette::NColorGroups )
 	    QApplication::setPalette(pal);
