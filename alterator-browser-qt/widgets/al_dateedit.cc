@@ -23,10 +23,10 @@ ADateEdit::ADateEdit(QWidget *parent, const Qt::Orientation):
     lay->addStretch(1);
     lay->addWidget(date_edit, 0, Qt::AlignCenter);
 
-    connect(calendar, SIGNAL(activated(const QDate&)), date_edit, SLOT(setDate(const QDate&)));
-    connect(calendar, SIGNAL(clicked(const QDate&)), date_edit, SLOT(setDate(const QDate&)));
-    connect(calendar, SIGNAL(selectionChanged()), this, SIGNAL(changed()));
-    connect(date_edit, SIGNAL(dateChanged(const QDate&)), calendar, SLOT(setSelectedDate(const QDate&)));
+    connect(calendar, &QCalendarWidget::activated, date_edit, &QDateEdit::setDate);
+    connect(calendar, &QCalendarWidget::clicked, date_edit, &QDateEdit::setDate);
+    connect(calendar, &QCalendarWidget::selectionChanged, this, &ADateEdit::changed);
+    connect(date_edit, &QDateEdit::dateChanged, calendar, &QCalendarWidget::setSelectedDate);
 
     setFocusProxy(date_edit);
 }

@@ -30,10 +30,8 @@ alTree::alTree(const AlteratorRequestActionAttrs &attr, const QString& id,const 
     wnd_->setColumnCount(col_count);
     wnd_->header()->hide();
     wnd_->setSelectionBehavior(QAbstractItemView::SelectRows);
-    connect(wnd_, SIGNAL(itemCollapsed(QTreeWidgetItem*)),
-	    this, SLOT(adjustFirstColumnWidth(QTreeWidgetItem*)));
-    connect(wnd_, SIGNAL(itemExpanded(QTreeWidgetItem*)),
-	    this, SLOT(adjustFirstColumnWidth(QTreeWidgetItem*)));
+    connect(wnd_, &ATreeWidget::itemCollapsed, this, &alTree::adjustFirstColumnWidthItem);
+    connect(wnd_, &ATreeWidget::itemExpanded, this, &alTree::adjustFirstColumnWidthItem);
 }
 
 void alTree::setAttr(const QString& name,const QString& value)
@@ -164,7 +162,7 @@ void alTree::setItems()
 	}
 }
 
-void alTree::adjustFirstColumnWidth(QTreeWidgetItem*)
+void alTree::adjustFirstColumnWidthItem(QTreeWidgetItem*)
 {
     adjustFirstColumnWidth();
 }

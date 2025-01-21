@@ -15,7 +15,7 @@ ALinkButton::ALinkButton(QWidget *parent, const Qt::Orientation):
     main_layout->addWidget(pix_lbl);
     main_layout->addWidget(txt_lbl);
 
-    connect(txt_lbl, SIGNAL(linkActivated(const QString&)), this, SLOT(onLinkActivated(const QString&)));
+    connect(txt_lbl, &QLabel::linkActivated, this, &ALinkButton::onLinkActivated);
 }
 
 ALinkButton::~ALinkButton()

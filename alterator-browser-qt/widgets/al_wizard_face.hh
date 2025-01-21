@@ -51,7 +51,7 @@ public:
     void clear();
     void replace(int, QPair<QString, QString>);
     void setCurrent(int);
-    QWidget *logo();
+    LogoIcon *logo();
 
 private:
     QList<AWizardFaceListItemPriv> lst;
@@ -100,13 +100,13 @@ Q_SIGNALS:
     void actionSelected();
     void blockingActionSelected(const AlteratorRequestFlags);
 // private
-    void actionSelected(const QString&);
+    void actionSelectedString(const QString&);
 
 private Q_SLOTS:
     void onSelectAction(const QString&);
     void onSelectStep(QListWidgetItem*);
     void onStepListSwitchVisibility(bool);
-    void onStepListSwitchVisibility();
+    void onStepListSwitchVisibilityDefault();
 
 protected:
     void keyPressEvent(QKeyEvent*);

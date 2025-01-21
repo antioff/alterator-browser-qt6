@@ -112,7 +112,7 @@ AWizardFaceStepList::AWizardFaceStepList(QWidget *parent):
 AWizardFaceStepList::~AWizardFaceStepList()
 {}
 
-QWidget* AWizardFaceStepList::logo()
+LogoIcon* AWizardFaceStepList::logo()
 {
     return logo_icon;
 }
@@ -242,7 +242,7 @@ AWizardFace::AWizardFace(QWidget *parent, const Qt::Orientation):
 
     steplist = new AWizardFaceStepList(this);
     steplist->setVisible(false);
-    connect(steplist->logo(), SIGNAL(clicked()), this, SLOT(onStepListSwitchVisibility()));
+    connect(steplist->logo(), &LogoIcon::clicked, this, &AWizardFace::onStepListSwitchVisibilityDefault);
 
     title_widget = new QFrame(this);
     title_widget->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Maximum);
@@ -292,7 +292,7 @@ AWizardFace::AWizardFace(QWidget *parent, const Qt::Orientation):
 
     logo_icon = new LogoIcon(bottom_widget, true);
     logo_icon->setSizePolicy(QSizePolicy::Maximum, QSizePolicy::Maximum);
-    connect(logo_icon, SIGNAL(clicked()), this, SLOT(onStepListSwitchVisibility()));
+    connect(logo_icon, &LogoIcon::clicked, this, &AWizardFace::onStepListSwitchVisibilityDefault);
 
     //menu_btn = new QPushButton(tr("Menu"), bottom_widget);
     menu_btn = new QPushButton(bottom_widget);
@@ -301,7 +301,7 @@ AWizardFace::AWizardFace(QWidget *parent, const Qt::Orientation):
     menu = new QMenu();
     menu_btn->setMenu(menu);
     menu_act_steplist = menu->addAction(tr("Show steps list"));
-    connect(menu_act_steplist, SIGNAL(triggered(bool)), this, SLOT(onStepListSwitchVisibility(bool)));
+    connect(menu_act_steplist, &QAction::triggered, this, &AWizardFace::onStepListSwitchVisibility);
 
     QPixmap pix_unknown = getPixmap(QStringLiteral("theme:unknown"));
     QPixmap logo_icon_pix = getPixmap(QStringLiteral("logo_48"));
@@ -361,12 +361,9 @@ AWizardFace::AWizardFace(QWidget *parent, const Qt::Orientation):
     buttons_layout->insertStretch(0, 1);
 
     action_signal_mapper = new QSignalMapper(this);
-    connect(action_signal_mapper, SIGNAL(mapped(const QString &)),
-	this, SIGNAL(actionSelected(const QString &)));
-    connect( this, SIGNAL(actionSelected(const QString&)),
-	this, SLOT(onSelectAction(const QString&)) );
-    //connect( stepbox, SIGNAL(itemActivated(QListWidgetItem*)),
-    //	this, SLOT(onSelectStep(QListWidgetItem*)) );
+    connect(action_signal_mapper, &QSignalMapper::mappedString, this, &AWizardFace::actionSelectedString);
+    connect(this, &AWizardFace::actionSelectedString, this, &AWizardFace::onSelectAction);
+    //connect( stepbox, &QListWidget::itemActivated, this, &AWizardFace::onSelectStep);
 }
 
 AWizardFace::~AWizardFace()
@@ -643,7 +640,7 @@ void AWizardFace::addActionButton(const QString &key, UserActionType type)
 	b->setFocus();
     buttons[key] = b;
     action_types[key] = type;
-    connect(b, SIGNAL(clicked()), action_signal_mapper, SLOT(map()));
+    connect(b, &QAbstractButton::clicked, action_signal_mapper, qOverload<>(&QSignalMapper::map));
     action_signal_mapper->setMapping(b, key);
 }
 
@@ -654,7 +651,7 @@ void AWizardFace::addActionMenu(const QString &key, UserActionType type)
     a->setIcon(QIcon(defaultActionIcon(type)));
     menus[key] = a;
     action_types[key] = type;
-    connect(a, SIGNAL(triggered()), action_signal_mapper, SLOT(map()));
+    connect(a, &QAction::triggered, action_signal_mapper, qOverload<>(&QSignalMapper::map));
     action_signal_mapper->setMapping(a, key);
 }
 
@@ -978,7 +975,7 @@ void AWizardFace::keyPressEvent(QKeyEvent* e)
 	 QWidget::keyPressEvent(e);
 }
 
-void AWizardFace::onStepListSwitchVisibility()
+void AWizardFace::onStepListSwitchVisibilityDefault()
 {
     onStepListSwitchVisibility(true);
 }

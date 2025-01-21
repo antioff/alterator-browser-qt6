@@ -66,7 +66,7 @@ alComboBox::alComboBox(const AlteratorRequestActionAttrs &attr, const QString& i
     alWidgetPre<AComboBox>(attr,WComboBox,id,parent)
 {
     counter_ = 0;
-    connect(wnd_, SIGNAL(editingFinished()), this, SLOT(onUpdate()));
+    connect(wnd_, &AComboBox::editingFinished, this, qOverload<>(&alComboBox::onUpdate));
 }
 
 void alComboBox::setAttr(const QString& name,const QString& value)

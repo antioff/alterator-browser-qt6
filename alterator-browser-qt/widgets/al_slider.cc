@@ -10,10 +10,8 @@ ASlider::ASlider(QWidget *parent, const Qt::Orientation):
     tmr->setSingleShot(true);
     tmr->setInterval(300);
     old_value = 0;
-    connect(this, SIGNAL(valueChanged(int)),
-	    this, SLOT(onValueChange(int)));
-    connect(tmr, SIGNAL(timeout()),
-	    this, SLOT(checkValueReallyChanged()));
+    connect(this, &ASlider::valueChanged, this, &ASlider::onValueChange);
+    connect(tmr, &QTimer::timeout, this, &ASlider::checkValueReallyChanged);
 }
 
 ASlider::~ASlider() {}

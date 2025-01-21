@@ -28,7 +28,7 @@ protected:
 	QString postData() const ;
 
 private Q_SLOTS:
-	void adjustFirstColumnWidth(QTreeWidgetItem*);
+	void adjustFirstColumnWidthItem(QTreeWidgetItem*);
 
 private:
 	bool expanded_;

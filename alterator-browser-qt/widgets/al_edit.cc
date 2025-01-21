@@ -19,9 +19,9 @@ AEdit::AEdit(QWidget *parent, const Qt::Orientation):
 
     edit = new QLineEdit(this);
     edit->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
-    connect(edit, SIGNAL(textEdited(const QString&)), this, SIGNAL(textEdited(const QString&)));
-    connect(edit, SIGNAL(returnPressed()), this, SIGNAL(returnPressed()));
-    connect(edit, SIGNAL(editingFinished()), this, SIGNAL(editingFinished()));
+    connect(edit, &QLineEdit::textEdited, this, &AEdit::textEdited);
+    connect(edit, &QLineEdit::returnPressed, this, &AEdit::returnPressed);
+    connect(edit, &QLineEdit::editingFinished, this, &AEdit::editingFinished);
 
     layout_ = new QHBoxLayout(this);
     layout_->setContentsMargins(0,0,0,0);

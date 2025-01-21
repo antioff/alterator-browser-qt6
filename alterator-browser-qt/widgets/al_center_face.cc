@@ -78,7 +78,7 @@ void ACenterSectionModulesList::addItem(ACSListItem *i)
     lay->addWidget(i);
 
     items.append(i);
-    connect(i, SIGNAL(clicked()), signal_mapper, SLOT(map()));
+    connect(i, &ACSListItem::clicked, signal_mapper, qOverload<>(&QSignalMapper::map));
     signal_mapper->setMapping(i, i);
 }
 
@@ -431,7 +431,7 @@ void ACenterFace::addAction(const QString &key, UserActionType type)
     QPushButton *b = buttonbox->addButton(QStringLiteral(), QDialogButtonBox::ActionRole);
     b->setIcon(QIcon(defaultActionIcon(type)));
     buttons[key] = b;
-    connect(b, SIGNAL(clicked()), action_signal_mapper, SLOT(map()));
+    connect(b, &QPushButton::clicked, action_signal_mapper, qOverload<>(&QSignalMapper::map));
     action_signal_mapper->setMapping(b, key);
 }
 
@@ -564,7 +564,7 @@ void ACenterFace::addSection(const QString& key, const QString& name, const QStr
 	setSectionDesc(key, desc);
     if(!pixmap.isEmpty())
 	setSectionPixmap(key, pixmap);
-    connect(section->getModulesList(), SIGNAL(itemClicked(ACSListItem*)), this, SLOT(onSelectModule(ACSListItem*)));
+    connect(section->getModulesList(), &ACenterSectionModulesList::itemClicked, this, &ACenterFace::onSelectModule);
 }
 
 void ACenterFace::setSectionText(const QString &key, const QString &value)
@@ -640,7 +640,7 @@ void ACenterFace::onSelectModule(ACSListItem *i)
 		g_browser->onSplashMessageRequest(tr("External module \"%1\" running...").arg(i->text()));
 		g_browser->onStartBusySplash();
 		external_app = new QProcess(this);
-		connect(external_app, SIGNAL(finished(int, QProcess::ExitStatus)), this, SLOT(onExternalAppFinish(int,QProcess::ExitStatus)));
+		connect(external_app, &QProcess::finished, this, &ACenterFace::onExternalAppFinish);
 		external_app->start(program, arguments, QIODevice::ReadOnly);
 	    }
 	    break;
