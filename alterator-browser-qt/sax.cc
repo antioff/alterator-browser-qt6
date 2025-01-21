@@ -90,7 +90,8 @@ alRequest readRequest() {
   while (cinStream.readLineInto(&line) && !line.isEmpty()) {
     line = line.trimmed();
     inputString.append(line);
-    //std::cerr <<line.toStdString()<<"\n";    
+    inputString.append(QLatin1Char('\n'));
+    //std::cerr <<line.toStdString()<<"\n";
     collateTags(line,xml_stack);
     if (xml_stack.empty()){
       //std::cerr<<"message closed\n";
