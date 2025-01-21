@@ -87,7 +87,7 @@ alRequest readRequest() {
   QString line;
   std::stack<QString> xml_stack;
 
-  while (cinStream.readLineInto(&line) && !line.isEmpty()) {
+  while (cinStream.readLineInto(&line) /* && !line.isEmpty() */ ) {
     line = line.trimmed();
     inputString.append(line);
     inputString.append(QLatin1Char('\n'));
