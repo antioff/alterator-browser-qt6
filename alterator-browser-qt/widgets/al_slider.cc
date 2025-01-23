@@ -91,7 +91,7 @@ void alSlider::setAttr(const QString& name,const QString& value)
 void alSlider::registerEvent(const QString& name)
 {
 	if (QStringLiteral("changed") == name)
-		connect(wnd_, SIGNAL(valueReallyChanged()), SLOT(onChange()));
+		connect(wnd_, &ASlider::valueReallyChanged, this, &alSlider::onChange);
 }
 
 QString alSlider::postData() const

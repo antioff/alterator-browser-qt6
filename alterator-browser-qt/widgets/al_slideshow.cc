@@ -20,7 +20,7 @@ ASlideShow::ASlideShow(QWidget *parent, const Qt::Orientation):
     next_slide_tmr->setSingleShot(true);
     next_slide_tmr->setInterval(SLIDESHOW_INTERVAL_DEF);
 
-    connect(next_slide_tmr, SIGNAL(timeout()), this, SLOT(applyPixmap()));
+    connect(next_slide_tmr, &QTimer::timeout, this, &ASlideShow::applyPixmap);
 }
 
 ASlideShow::~ASlideShow()
@@ -140,7 +140,7 @@ void ASlideShow::setSource(const QString &new_src_dir)
     }
 
     if( images_.size() > 0 )
-	QTimer::singleShot(0, this, SLOT(applyPixmap()));
+	QTimer::singleShot(0, this, &ASlideShow::applyPixmap);
     else
 	stop();
 }

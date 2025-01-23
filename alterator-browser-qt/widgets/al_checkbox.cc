@@ -3,7 +3,7 @@
 alCheckBox::alCheckBox(const AlteratorRequestActionAttrs &attr, const QString& id,const QString& parent):
     alWidgetPre<ACheckBox>(attr,WCheckBox,id,parent)
 {
-    connect(wnd_, &ACheckBox::stateChanged, this, qOverload<>(&alCheckBox::onUpdate));
+    connect(wnd_, &ACheckBox::stateChanged, this, &alCheckBox::onUpdate);
 }
 
 void alCheckBox::setAttr(const QString& name,const QString& value)
@@ -19,9 +19,9 @@ void alCheckBox::setAttr(const QString& name,const QString& value)
 void alCheckBox::registerEvent(const QString& name)
 {
 	if (QStringLiteral("toggled") == name)
-		connect(wnd_,SIGNAL( stateChanged(int) ),SLOT(onToggle(int)));
+		connect(wnd_, &ACheckBox::stateChanged, this, &alCheckBox::onToggle);
 	else if (QStringLiteral("changed") == name)
-		connect(wnd_,SIGNAL( stateChanged(int) ),SLOT(onChange(int)));
+		connect(wnd_, &ACheckBox::stateChanged, this, &alCheckBox::onChange);
 }
 
 QString alCheckBox::postData() const

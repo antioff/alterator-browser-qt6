@@ -134,9 +134,9 @@ void alEdit::setAttr(const QString& name,const QString& value)
 void alEdit::registerEvent(const QString& name)
 {
 	if( QStringLiteral("changed") == name )
-		connect(wnd_,SIGNAL( textEdited(const QString&) ),SLOT(onChange(const QString&)));
+	    connect(wnd_, &AEdit::textEdited, this, &alEdit::onChange);
 	else if( QStringLiteral("return-pressed") == name )
-	    connect(wnd_,SIGNAL(editingFinished()),SLOT(onReturn()));
+	    connect(wnd_, &AEdit::editingFinished, this, &alEdit::onReturn);
 }
 
 

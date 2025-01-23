@@ -50,5 +50,5 @@ void alLinkButton::setAttr(const QString& name,const QString& value)
 void alLinkButton::registerEvent(const QString& name)
 {
 	if (QStringLiteral("clicked") == name)
-		connect(wnd_,SIGNAL( clicked() ),SLOT(onClick()));
+		connect(wnd_, &ALinkButton::clicked, this, &alLinkButton::onClick);
 }

@@ -185,7 +185,7 @@ void alSpinBox::setAttr(const QString& name,const QString &value)
 void alSpinBox::registerEvent(const QString& name)
 {
 	if (QStringLiteral("changed") == name)
-		connect(wnd_, SIGNAL(editingFinished()), SLOT(onChange()));
+		connect(wnd_, &ASpinBox::editingFinished, this, &alSpinBox::onChange);
 }
 
 QString alSpinBox::postData() const

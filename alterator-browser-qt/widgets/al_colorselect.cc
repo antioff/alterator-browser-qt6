@@ -109,11 +109,11 @@ void alColorSelect::setAttr(const QString& name,const QString& value)
 void alColorSelect::registerEvent(const QString& name)
 {
     if ( QStringLiteral("selected") == name )
-        connect(wnd_, SIGNAL(selected()), this, SLOT(onSelect()));
+        connect(wnd_, &AColorSelect::selected, this, &alColorSelect::onSelect);
     else if( QStringLiteral("changed") == name )
-	connect(wnd_, SIGNAL(changed()), this, SLOT(onChange()));
+	connect(wnd_, &AColorSelect::changed, this, &alColorSelect::onChange);
     else if( QStringLiteral("return-pressed") == name )
-	connect(wnd_, SIGNAL(editingFinished()), this, SLOT(onReturn()));
+	connect(wnd_, &AColorSelect::editingFinished, this, &alColorSelect::onReturn);
 }
 
 QString alColorSelect::postData() const

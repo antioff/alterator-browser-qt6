@@ -66,7 +66,7 @@ alComboBox::alComboBox(const AlteratorRequestActionAttrs &attr, const QString& i
     alWidgetPre<AComboBox>(attr,WComboBox,id,parent)
 {
     counter_ = 0;
-    connect(wnd_, &AComboBox::editingFinished, this, qOverload<>(&alComboBox::onUpdate));
+    connect(wnd_, &AComboBox::editingFinished, this, &alComboBox::onUpdate);
 }
 
 void alComboBox::setAttr(const QString& name,const QString& value)
@@ -154,11 +154,11 @@ void alComboBox::registerEvent(const QString& name)
 {
     if (QStringLiteral("selected") == name)
     {
-        connect(wnd_,SIGNAL( editingFinished() ),SLOT(onSelect()));
+        connect(wnd_, &AComboBox::editingFinished, this, &alComboBox::onSelect);
     }
     else if (QStringLiteral("changed") == name)
     {
-        connect(wnd_,SIGNAL( editingFinished() ),SLOT(onChange()));
+        connect(wnd_, &AComboBox::editingFinished, this, &alComboBox::onChange);
     }
 }
 

@@ -130,7 +130,7 @@ void alTextBox::setAttr(const QString& name,const QString& value)
 void alTextBox::registerEvent(const QString& name)
 {
 	if (QStringLiteral("changed") == name)
-		connect(wnd_,SIGNAL( textChanged(const QString&) ),SLOT(onChange(const QString&)));
+	    connect(wnd_, &ATextBox::textEdited, this, &alTextBox::onChange);
 }
 
 QString alTextBox::postData() const

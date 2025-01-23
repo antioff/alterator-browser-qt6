@@ -226,7 +226,7 @@ alDialog::alDialog(const AlteratorRequestActionAttrs &attr, const QString& id,co
 
 void alDialog::popUp()
 {
-    QTimer::singleShot(0, wnd_, SLOT(exec()));
+    QTimer::singleShot(0, wnd_, &ADialog::exec);
 }
 
 void alDialog::popDown()
@@ -248,7 +248,7 @@ void alDialog::registerEvent(const QString& name)
 {
     if (QStringLiteral("clicked") == name)
     {
-	connect(wnd_,SIGNAL(actionSelected()), SLOT(onClick()));
+	connect(wnd_, &ADialog::actionSelected, this, &alDialog::onClick);
     }
 }
 

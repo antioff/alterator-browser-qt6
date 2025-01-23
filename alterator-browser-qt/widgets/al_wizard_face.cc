@@ -1029,11 +1029,11 @@ void alWizardFace::registerEvent(const QString& name)
 {
     if (QStringLiteral("clicked") == name)
     {
-	connect(wnd_,SIGNAL(actionSelected()), SLOT(onClick()));
-	connect(wnd_,SIGNAL(blockingActionSelected(const AlteratorRequestFlags)), SLOT(onSpecialClick(const AlteratorRequestFlags)));
+	connect(wnd_, &AWizardFace::actionSelected, this, &alWizardFace::onClick);
+	connect(wnd_, &AWizardFace::blockingActionSelected, this, &alWizardFace::onSpecialClick);
     }
     if (QStringLiteral("selected") == name)
-	connect(wnd_,SIGNAL(stepSelected()), SLOT(onSelect()));
+	connect(wnd_, &AWizardFace::stepSelected, this, &alWizardFace::onSelect);
 }
 
 QString alWizardFace::postData() const

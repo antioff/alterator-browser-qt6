@@ -381,18 +381,18 @@ void alListBox::setAttr(const QString& name,const QString& value)
 void alListBox::registerEvent(const QString& name)
 {
 	if (QStringLiteral("selected") == name)
-		connect(wnd_,SIGNAL(selected()),SLOT(onSelect()));
+		connect(wnd_, &AListBox::selected, this, &alListBox::onSelect);
 	else if (QStringLiteral("changed") == name)
-		connect(wnd_,SIGNAL(selected()),SLOT(onChange()));
+		connect(wnd_, &AListBox::selected, this, &alListBox::onChange);
 	else if (QStringLiteral("clicked") == name)
 	{
-		connect(wnd_,SIGNAL(itemPressed(QTreeWidgetItem*,int)), SLOT(onClick(QTreeWidgetItem*,int)));
-		connect(wnd_,SIGNAL(spaceBtnPressed()), SLOT(onClick()));
+		connect(wnd_, &AListBox::itemPressed, this, &alListBox::onClick);
+		connect(wnd_, &AListBox::spaceBtnPressed, this, &alListBox::onClick);
 	}
 	else if (QStringLiteral("return-pressed") == name)
-		connect( wnd_, SIGNAL(itemActivated(QTreeWidgetItem*,int)), SLOT(onReturn(QTreeWidgetItem*,int)));
+		connect( wnd_, &AListBox::itemActivated, this, &alListBox::onReturn);
 	else if (QStringLiteral("double-clicked") == name)
-		connect(wnd_,SIGNAL(itemDoubleClicked(QTreeWidgetItem*,int)), SLOT(onDoubleClick(QTreeWidgetItem*,int)));
+		connect(wnd_, &AListBox::itemDoubleClicked, this, &alListBox::onDoubleClick);
 }
 
 QString alListBox::postData() const

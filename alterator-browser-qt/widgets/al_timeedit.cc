@@ -377,7 +377,7 @@ void alTimeEdit::setAttr(const QString& name,const QString& value)
 void alTimeEdit::registerEvent(const QString& name)
 {
     if( QStringLiteral("changed") == name )
-        connect(wnd_,SIGNAL( changed() ),SLOT(onChange()));
+        connect(wnd_, &ATimeEdit::changed, this, &alTimeEdit::onChange);
 }
 
 

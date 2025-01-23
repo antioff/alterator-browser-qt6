@@ -149,11 +149,11 @@ void alFileSelect::setAttr(const QString& name,const QString& value)
 void alFileSelect::registerEvent(const QString& name)
 {
     if ( QStringLiteral("selected") == name )
-	connect(wnd_,SIGNAL( selected() ),SLOT(onSelect()));
+	connect(wnd_, &AFileSelect::selected, this, &alFileSelect::onSelect);
     else if( QStringLiteral("changed") == name )
-	connect(wnd_, SIGNAL(changed()), this, SLOT(onChange()));
+	connect(wnd_, &AFileSelect::changed, this, &alFileSelect::onChange);
     else if( QStringLiteral("return-pressed") == name )
-	connect(wnd_, SIGNAL(editingFinished()), this, SLOT(onReturn()));
+	connect(wnd_, &AFileSelect::editingFinished, this, &alFileSelect::onReturn);
 }
 
 QString alFileSelect::postData() const

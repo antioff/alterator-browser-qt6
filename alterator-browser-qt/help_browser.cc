@@ -41,12 +41,12 @@ HelpWidget::HelpWidget(QWidget *parent):
     QMenu *menu_session = new QMenu(tr("Session"), menu_bar);
     QMenu *menu_help = new QMenu(tr("Help"), menu_bar);
     menu_bar->addMenu(menu_session);
-    menu_bar->addAction(tr("Font%1").arg(QStringLiteral("+")), this, SLOT(fontPlus()));
-    menu_bar->addAction(tr("Font%1").arg(QStringLiteral("-")), this, SLOT(fontMinus()));
+    menu_bar->addAction(tr("Font%1").arg(QStringLiteral("+")), this, &HelpWidget::fontPlus);
+    menu_bar->addAction(tr("Font%1").arg(QStringLiteral("-")), this, &HelpWidget::fontMinus);
     menu_bar->addMenu(menu_help);
-    menu_session->addAction(QApplication::style()->standardIcon(QStyle::SP_DialogCancelButton), tr("Quit"), g_browser, SLOT(quitAppAsk()));
-    menu_help->addAction(getPixmap(QStringLiteral("logo_16")), tr("About"), g_browser, SLOT(about()));
-    menu_help->addAction(QApplication::style()->standardIcon(QStyle::SP_TitleBarMenuButton), tr("About Qt"), QApplication::instance(), SLOT(aboutQt()));
+    menu_session->addAction(QApplication::style()->standardIcon(QStyle::SP_DialogCancelButton), tr("Quit"), g_browser, &Browser::quitAppAsk);
+    menu_help->addAction(getPixmap(QStringLiteral("logo_16")), tr("About"), g_browser, &Browser::about);
+    menu_help->addAction(QApplication::style()->standardIcon(QStyle::SP_TitleBarMenuButton), tr("About Qt"), QApplication::instance(), &QApplication::aboutQt);
     gridLayout->setMenuBar(menu_bar);
 
     connect(buttonBox, &QDialogButtonBox::clicked, this, &HelpWidget::onButtonPressed);

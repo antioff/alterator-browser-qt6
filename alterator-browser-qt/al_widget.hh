@@ -64,47 +64,26 @@ public Q_SLOTS:
 	void onEvent(const BrowserEventType);
 
 	void onUpdate();
-	void onUpdate(int);
-
 	void onClick();
 	void onSpecialClick(const AlteratorRequestFlags);
-	void onClick(bool);
-	void onClick(QListWidgetItem*);
-	void onClick(QTreeWidgetItem*,int);
-
 	void onChange();
-	void onChange(int);
-	void onChange(const QString&);
-	void onChange(QWidget*);
-
 	void onReturn();
-	void onReturn(QListWidgetItem*);
-	void onReturn(QTreeWidgetItem*, int);
-
 	void onSelect();
-	void onSelect(int);
-	void onSelect(QTreeWidgetItem*,QTreeWidgetItem*);
-	void onSelect(const QString&);
-
 	void onDoubleClick();
-	void onDoubleClick(QTreeWidgetItem*,int);
-	void onDoubleClick(QListWidgetItem*);
-
-	void onToggle(bool);
-	void onToggle(int);
+	void onToggle();
 
 //delayed versions
 	void delayedOnSelect()
 	{
-		QTimer::singleShot(0,this, SLOT(onSelect()));
+		QTimer::singleShot(0,this, &alWidget::onSelect);
 	}
 	void delayedOnSelect(const QString&)
 	{
-		QTimer::singleShot(0,this, SLOT(onSelect()));
+		QTimer::singleShot(0,this, &alWidget::onSelect);
 	}
 	void delayedOnDoubleClick()
 	{
-		QTimer::singleShot(0,this, SLOT(onDoubleClick()));
+		QTimer::singleShot(0,this, &alWidget::onDoubleClick);
 	}
 private:
 	QObject *o_wnd_;

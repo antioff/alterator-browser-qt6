@@ -104,9 +104,9 @@ void alTree::setAttr(const QString& name,const QString& value)
 
 void alTree::registerEvent(const QString& name)
 {
-	if (QStringLiteral("selected") == name)
-		connect(wnd_,SIGNAL(currentItemChanged(QTreeWidgetItem*,QTreeWidgetItem*)),
-			     SLOT(onSelect(QTreeWidgetItem*,QTreeWidgetItem*)));
+	if (QStringLiteral("selected") == name) {
+		connect(wnd_, &ATreeWidget::currentItemChanged, this, &alTree::onSelect);
+	}
 }
 
 QString alTree::postData() const

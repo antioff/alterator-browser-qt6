@@ -55,7 +55,7 @@ void alGroupBox::setAttr(const QString& name,const QString& value)
 void alGroupBox::registerEvent(const QString& name)
 {
     if (QStringLiteral("toggled") == name)
-	connect(wnd_,SIGNAL( toggled(bool) ),SLOT(onToggle(bool)));
+	connect(wnd_, &AGroupBox::toggled, this, &alGroupBox::onToggle);
 }
 
 

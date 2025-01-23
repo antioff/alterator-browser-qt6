@@ -29,7 +29,7 @@ void alTabBox::setAttr(const QString& name,const QString& value)
 void alTabBox::registerEvent(const QString& name)
 {
        if (QStringLiteral("selected") == name)
-               connect(wnd_,SIGNAL(currentChanged(int)),SLOT(onSelect(int)));
+               connect(wnd_, &ATabWidget::currentChanged, this, &alTabBox::onSelect);
 }
 
 QString alTabBox::postData() const

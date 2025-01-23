@@ -148,7 +148,7 @@ Browser::Browser():
     help_browser = new HelpBrowser(this);
 
     connect(QCoreApplication::instance(), &QCoreApplication::aboutToQuit, this, &Browser::stop);
-    QTimer::singleShot(0, this, SLOT(start()));
+    QTimer::singleShot(0, this, &Browser::start);
 }
 
 Browser::~Browser()
@@ -346,7 +346,7 @@ void Browser::setHelpAvailable(bool avail)
 void Browser::showHelp()
 {
     if( help_available )
-        QTimer::singleShot(0, help_browser, SLOT(exec()));
+        QTimer::singleShot(0, help_browser, &HelpBrowser::exec);
 }
 
 void Browser::keyPressEvent(QKeyEvent* e)
@@ -356,7 +356,7 @@ void Browser::keyPressEvent(QKeyEvent* e)
 	case Qt::Key_F1:
 	{
 	    if( help_available )
-		QTimer::singleShot(0, help_browser, SLOT(exec()));
+		QTimer::singleShot(0, help_browser, &HelpBrowser::exec);
 	    break;
 	}
 	case Qt::Key_Print:
@@ -896,7 +896,7 @@ void Browser::onStopBusySplash()
 
 void Browser::onRetryRequest()
 {
-    QTimer::singleShot(50, this,SLOT(doRetry()));
+    QTimer::singleShot(50, this, &Browser::doRetry);
 }
 
 void Browser::doRetry()

@@ -205,6 +205,7 @@ void ACheckTree::keyPressEvent(QKeyEvent * e)
 	    bool check = ci->checkState(0) == Qt::Unchecked;
 	    ci->setCheckState(0, check? Qt::Checked : Qt::Unchecked);
 	    ci->setSelected(true);
+	    Q_EMIT spaceBtnPressed();
 	}
     }
     else
@@ -374,13 +375,13 @@ void alCheckTree::registerEvent(const QString& name)
 		wnd_->setEventRegistered(id_, BrowserEventChanged);
 	else if (QStringLiteral("clicked") == name)
 	{
-		connect(wnd_,SIGNAL(itemPressed(QTreeWidgetItem*,int)), SLOT(onClick(QTreeWidgetItem*,int)));
-		connect(wnd_,SIGNAL(spaceBtnPressed()), SLOT(onClick()));
+		connect(wnd_, &ACheckTree::itemPressed, this, &alCheckTree::onClick);
+		connect(wnd_, &ACheckTree::spaceBtnPressed, this, &alCheckTree::onClick);
 	}
 	else if (QStringLiteral("return-pressed") == name)
-		connect( wnd_, SIGNAL(itemActivated(QTreeWidgetItem*,int)), SLOT(onReturn(QTreeWidgetItem*,int)));
+		connect(wnd_, &ACheckTree::itemActivated, this, &alCheckTree::onReturn);
 	else if (QStringLiteral("double-clicked") == name)
-		connect(wnd_,SIGNAL(itemDoubleClicked(QTreeWidgetItem*,int)), SLOT(onDoubleClick(QTreeWidgetItem*,int)));
+		connect(wnd_, &ACheckTree::itemDoubleClicked, this, &alCheckTree::onDoubleClick);
 }
 
 QString alCheckTree::postData() const

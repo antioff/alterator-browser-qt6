@@ -72,7 +72,7 @@ void alDateEdit::setAttr(const QString& name,const QString& value)
 void alDateEdit::registerEvent(const QString& name)
 {
     if( QStringLiteral("changed") == name )
-        connect(wnd_,SIGNAL( changed() ),SLOT(onChange()));
+        connect(wnd_, &ADateEdit::changed, this, &alDateEdit::onChange);
 }
 
 

@@ -30,6 +30,9 @@ public:
 	QString current();
 	QTreeWidgetItem *lookupItem(const QString& id);
 
+Q_SIGNALS:
+	void spaceBtnPressed();
+
 public Q_SLOTS:
 	void onChange(QTreeWidgetItem*, int);
 	void onSelect();
