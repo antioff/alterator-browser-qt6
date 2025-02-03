@@ -48,6 +48,7 @@ public:
     QString shortLang();
     static void unixSignalHandler(int);
     static QString createTmpDir(const QString& = QString());
+    QString locale() const;
 
 Q_SIGNALS:
     void languageChanged();
@@ -76,6 +77,7 @@ private:
     Connection *connection;
     QTranslator *m_qt_translator;
     QTranslator *m_app_translator;
+    QString m_locale;
     QRect geometry_;
     bool m_first_screenshot = true;
     bool started;

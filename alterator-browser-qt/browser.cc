@@ -386,7 +386,13 @@ void Browser::changeLanguage(const QString& language)
     reloadTranslator(&m_qt_translator, QStringLiteral("qtbase"), language);
     reloadTranslator(&m_app_translator, QStringLiteral("alterator_browser_qt"), language);
 
+    m_locale = locale;
     Q_EMIT languageChanged();
+}
+
+QString Browser::locale() const
+{
+    return m_locale;
 }
 
 void Browser::reloadTranslator(QTranslator** translator, const QString &domain,  const QString &language)

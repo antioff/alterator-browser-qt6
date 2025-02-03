@@ -2,6 +2,7 @@
 #include <QDir>
 
 #include "al_slideshow.hh"
+#include "browser.hh"
 
 #define SLIDESHOW_INTERVAL_DEF 8000
 #define SLIDESHOW_INTERVAL_MIN 1000
@@ -121,7 +122,24 @@ void ASlideShow::setSource(const QString &new_src_dir)
 {
     src_dir_ = new_src_dir;
     images_.clear();
-    QDir imgdir(new_src_dir);
+
+    QString lcl_subdir(g_browser->locale());
+    QDir imgdir(new_src_dir + QDir::separator() + lcl_subdir);
+    if( !imgdir.exists() ) {
+	lcl_subdir = lcl_subdir.remove(QRegularExpression(QStringLiteral("@.*")));
+	imgdir = QDir(new_src_dir + QDir::separator() + lcl_subdir);
+    }
+    if( !imgdir.exists() ) {
+	lcl_subdir = lcl_subdir.remove(QRegularExpression(QStringLiteral("\\..*")));
+	imgdir = QDir(new_src_dir + QDir::separator() + lcl_subdir);
+    }
+    if( !imgdir.exists() ) {
+	lcl_subdir = lcl_subdir.remove(QRegularExpression(QStringLiteral("_.*")));
+	imgdir = QDir(new_src_dir + QDir::separator() + lcl_subdir);
+    }
+    if( !imgdir.exists() ) {
+	imgdir = QDir(new_src_dir);
+    }
     if( imgdir.exists() )
     {
 	QStringList name_filters;
