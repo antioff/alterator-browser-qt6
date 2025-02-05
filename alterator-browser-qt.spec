@@ -65,9 +65,9 @@ install -m 0644 translations/*.qm %buildroot/%_qt6_translationdir/
 
 mkdir -p %buildroot/%_altdir
 cat >%buildroot/%_altdir/%name <<__EOF__
-%_bindir/alterator-browser-x11	%_bindir/%bin_name 1
-%_bindir/%raw_name	%_bindir/%bin_name 1
-%_bindir/qtbrowser	%_bindir/%bin_name 1
+%_bindir/alterator-browser-x11	%_bindir/%bin_name 11
+%_bindir/%raw_name	%_bindir/%bin_name 11
+%_bindir/qtbrowser	%_bindir/%bin_name 11
 __EOF__
 
 #mkdir -p %buildroot/%alterator_cfg
