@@ -120,7 +120,6 @@ void ASlideShow::applyPixmap()
 
 void ASlideShow::setSource(const QString &new_src_dir)
 {
-    src_dir_ = new_src_dir;
     images_.clear();
 
     QString lcl_subdir(g_browser->locale());
@@ -157,6 +156,7 @@ void ASlideShow::setSource(const QString &new_src_dir)
 	}
     }
 
+    src_dir_ = imgdir.absolutePath();
     if( images_.size() > 0 )
 	QTimer::singleShot(0, this, &ASlideShow::applyPixmap);
     else
