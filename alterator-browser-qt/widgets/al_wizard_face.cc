@@ -294,6 +294,9 @@ AWizardFace::AWizardFace(QWidget *parent, const Qt::Orientation):
     logo_icon->setSizePolicy(QSizePolicy::Maximum, QSizePolicy::Maximum);
     connect(logo_icon, &LogoIcon::clicked, this, &AWizardFace::onStepListSwitchVisibilityDefault);
 
+    logo_width = new LogoIcon(title_widget, false);
+    logo_width->setSizePolicy(QSizePolicy::Maximum, QSizePolicy::Maximum);
+
     //menu_btn = new QPushButton(tr("Menu"), bottom_widget);
     menu_btn = new QPushButton(bottom_widget);
     menu_btn->setVisible(false);
@@ -314,6 +317,13 @@ AWizardFace::AWizardFace(QWidget *parent, const Qt::Orientation):
     {
 	menu_btn->setVisible(true);
 	logo_icon->setVisible(false);
+    }
+
+    QPixmap logo_width_pix = getPixmap(QStringLiteral("logo_width"));
+    if( logo_width_pix.toImage() != pix_unknown.toImage() ) {
+	logo_width->setPixmap(logo_width_pix);
+    } else {
+	logo_width->setVisible(false);
     }
 
     title_layout = new QHBoxLayout( title_widget );
@@ -351,6 +361,7 @@ AWizardFace::AWizardFace(QWidget *parent, const Qt::Orientation):
     title_layout->insertWidget(1, title_icon, 0, Qt::AlignRight);
     title_layout->insertWidget(2, title_text, 0, Qt::AlignLeft);
     title_layout->insertStretch(3, 1);
+    title_layout->insertWidget(4, logo_width, 0, Qt::AlignRight);
 
     bottom_layout->addWidget(logo_icon, Qt::AlignLeft);
     bottom_layout->addLayout(menu_layout, Qt::AlignLeft);

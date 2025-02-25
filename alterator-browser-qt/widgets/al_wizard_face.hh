@@ -133,6 +133,7 @@ private:
     QPushButton *menu_btn;
     QAction *menu_act_steplist;
     LogoIcon *logo_icon;
+    LogoIcon *logo_width;
     bool has_logo_icon_pix;
 
     void setActionIcon(const QString &key, const QIcon &icon);
