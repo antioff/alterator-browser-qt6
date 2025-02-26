@@ -134,7 +134,8 @@ private:
     QAction *menu_act_steplist;
     LogoIcon *logo_icon;
     LogoIcon *logo_width;
-    bool has_logo_icon_pix;
+    bool has_logo_48_pix;
+    bool has_logo_width_pix;
 
     void setActionIcon(const QString &key, const QIcon &icon);
     void addAction(const QString &key, UserActionType);

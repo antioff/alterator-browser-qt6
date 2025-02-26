@@ -102,7 +102,7 @@ AWizardFaceStepList::AWizardFaceStepList(QWidget *parent):
     if( pix_current.toImage() == pix_unknown.toImage() )
 	pix_current = getPixmap(QStringLiteral("theme:check-off"));
     pix_undone = getPixmap(QStringLiteral("theme:null"));
-    QPixmap logo_icon_pix = getPixmap(QStringLiteral("logo_width"));
+    QPixmap logo_icon_pix = getPixmap(QStringLiteral("logo_48"));
     if( logo_icon_pix.toImage() == pix_unknown.toImage() )
 	logo_icon_pix = getPixmap(QStringLiteral("logo_48"));
     if( logo_icon_pix.toImage() != pix_unknown.toImage() )
@@ -238,7 +238,7 @@ AWizardFace::AWizardFace(QWidget *parent, const Qt::Orientation):
 
     current_step = -1;
     current_action = QStringLiteral("__undefined__");
-    has_logo_icon_pix = false;
+    has_logo_48_pix = false;
 
     steplist = new AWizardFaceStepList(this);
     steplist->setVisible(false);
@@ -311,7 +311,7 @@ AWizardFace::AWizardFace(QWidget *parent, const Qt::Orientation):
     if( logo_icon_pix.toImage() != pix_unknown.toImage() )
     {
 	logo_icon->setPixmap(logo_icon_pix);
-	has_logo_icon_pix = true;
+	has_logo_48_pix = true;
     }
     else
     {
@@ -322,6 +322,7 @@ AWizardFace::AWizardFace(QWidget *parent, const Qt::Orientation):
     QPixmap logo_width_pix = getPixmap(QStringLiteral("logo_width"));
     if( logo_width_pix.toImage() != pix_unknown.toImage() ) {
 	logo_width->setPixmap(logo_width_pix);
+	has_logo_width_pix = true;
     } else {
 	logo_width->setVisible(false);
     }
@@ -357,7 +358,7 @@ AWizardFace::AWizardFace(QWidget *parent, const Qt::Orientation):
     buttons_layout->setContentsMargins(0,0,0,0);
     buttons_layout->setSpacing(5);
 
-    title_layout->insertStretch(0, 1);
+    title_layout->insertStretch(0, (has_logo_width_pix)? 0: 1);
     title_layout->insertWidget(1, title_icon, 0, Qt::AlignRight);
     title_layout->insertWidget(2, title_text, 0, Qt::AlignLeft);
     title_layout->insertStretch(3, 1);
@@ -1003,12 +1004,9 @@ void AWizardFace::onStepListSwitchVisibility(bool)
     if( stretch0->spacerItem() )
     {
 	title_layout->removeItem(stretch0);
-	if( sl_visible )
-	    title_layout->insertStretch(0, 0);
-	else
-	    title_layout->insertStretch(0, 1);
+	title_layout->insertStretch(0, (sl_visible || has_logo_width_pix)? 0: 1);
     }
-    if( has_logo_icon_pix )
+    if( has_logo_48_pix )
 	logo_icon->setVisible(!sl_visible);
 }
 
