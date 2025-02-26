@@ -239,6 +239,7 @@ AWizardFace::AWizardFace(QWidget *parent, const Qt::Orientation):
     current_step = -1;
     current_action = QStringLiteral("__undefined__");
     has_logo_48_pix = false;
+    has_logo_width_pix = false;
 
     steplist = new AWizardFaceStepList(this);
     steplist->setVisible(false);
