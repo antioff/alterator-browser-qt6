@@ -55,7 +55,7 @@ QPixmap AFilePixmapGenerator::operator()()
     {
 	QString pixpath;
 	if(px.isNull()) {
-	    Q_FOREACH(QString ext, QStringList() << QStringLiteral(".png") << QStringLiteral(".svg") << QStringLiteral(".jpg") << QString() ) {
+	    Q_FOREACH(QString ext, QStringList() << QStringLiteral(".svg") << QStringLiteral(".png") << QStringLiteral(".jpg") << QString() ) {
 		pixpath = images_path + name_ + ext;
 		if( QFile::exists(pixpath) ) {
 		    px = QPixmap(pixpath);
