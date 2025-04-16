@@ -9,6 +9,7 @@ AComboBox::AComboBox(QWidget *parent, const Qt::Orientation):
 {
     text_changed_ = false;
     setSizeAdjustPolicy(QComboBox::AdjustToContents);
+    view()->setSizePolicy(view()->sizePolicy().horizontalPolicy(), QSizePolicy::MinimumExpanding);
 
     connect(this, &AComboBox::editTextChanged, this, &AComboBox::onTextChange);
     connect(this, &AComboBox::activated, this, &AComboBox::onActivate);
