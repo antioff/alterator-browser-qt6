@@ -123,7 +123,7 @@ int main(int argc,char **argv)
 
 	    Q_INIT_RESOURCE(images);
 	    QApplication app(argc, argv);
-	    app.setWindowIcon(QIcon::fromTheme(QStringLiteral("custom-vendor-logo"), QIcon::fromTheme(QStringLiteral("basealt"))));
+	    app.setWindowIcon(QIcon::fromTheme(QStringLiteral("alterator"), QIcon::fromTheme(QStringLiteral("basealt"))));
 
 	    Enums enums_;
 	    g_enums = &enums_;
