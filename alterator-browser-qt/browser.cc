@@ -1068,6 +1068,7 @@ void Browser::popupAdd(QWidget *pop, PopupAddType popup_type)
 	vl->addStretch(1);
     } else if( popup_type == PopupMainWideScreen ) {
 	widget_to_add = new QWidget(central_widget);
+	widget_to_add->setObjectName("main-background-width");
 	QHBoxLayout *hl = new QHBoxLayout(widget_to_add);
 	hl->setContentsMargins(0,0,0,0);
 	hl->addStretch(1);
