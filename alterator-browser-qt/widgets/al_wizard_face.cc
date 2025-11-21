@@ -601,7 +601,7 @@ void AWizardFace::addAction(const QString &key, UserActionType type)
 	case UserActionGeneric:
 	default:
 	    {
-		if( !menu_btn->isVisible() || bottom_widget->findChildren<QPushButton*>().count() >= 4 )
+		if( bottom_widget->findChildren<QPushButton*>().count() >= 4 )
 		{
 		    // move additional buttons to menu
 		    QMapIterator<QString, QAbstractButton*> it(buttons);
@@ -621,7 +621,6 @@ void AWizardFace::addAction(const QString &key, UserActionType type)
 			}
 		    }
 		}
-
 		if( menu_btn->isVisible() ) {
 		    addActionMenu(key, type);
 		} else {
@@ -639,6 +638,7 @@ void AWizardFace::addActionButton(const QString &key, UserActionType type)
     {
 	case UserActionHelp:
 	case UserActionAbort:
+	case UserActionGeneric:
 	{
 	    lay = menu_layout;
 	    break;
