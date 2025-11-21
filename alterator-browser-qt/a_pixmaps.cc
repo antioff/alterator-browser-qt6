@@ -68,11 +68,9 @@ QPixmap AFilePixmapGenerator::operator()()
 	    break;
 	}
     }
-#if 0
     if(px.isNull()) {
 	px = QIcon::fromTheme(name_).pixmap(22,22);
     }
-#endif
     return px;
 }
 	
