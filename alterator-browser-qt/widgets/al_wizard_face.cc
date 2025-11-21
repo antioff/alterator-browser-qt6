@@ -304,7 +304,7 @@ AWizardFace::AWizardFace(QWidget *parent, const Qt::Orientation):
     menu_btn->setIcon(QIcon(getPixmap(QStringLiteral("theme:up"))));
     menu = new QMenu();
     menu_btn->setMenu(menu);
-    menu_act_steplist = menu->addAction(tr("Show steps list"));
+    menu_act_steplist = menu->addAction(getPixmap(QStringLiteral("theme:password-show-on")), tr("Show steps list"));
     connect(menu_act_steplist, &QAction::triggered, this, &AWizardFace::onStepListSwitchVisibility);
 
     QPixmap pix_unknown = getPixmap(QStringLiteral("theme:unknown"));
@@ -997,10 +997,13 @@ void AWizardFace::onStepListSwitchVisibility(bool)
 {
     bool sl_visible = !steplist->isVisible();
     steplist->setVisible(sl_visible);
-    if( sl_visible )
+    if( sl_visible ) {
 	menu_act_steplist->setText(tr("Hide steps list"));
-    else
+	menu_act_steplist->setIcon(getPixmap(QStringLiteral("theme:password-show-off")));
+    } else {
 	menu_act_steplist->setText(tr("Show steps list"));
+	menu_act_steplist->setIcon(getPixmap(QStringLiteral("theme:password-show-on")));
+    }
     QLayoutItem *stretch0 = title_layout->itemAt(0);
     if( stretch0->spacerItem() )
     {
