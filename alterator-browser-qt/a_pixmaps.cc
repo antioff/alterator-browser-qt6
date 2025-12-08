@@ -168,9 +168,7 @@ QPixmap getPixmap(QString id)
 	else
 	    pixmap = AFilePixmapGenerator(id)();
 
-	if( pixmap.isNull() )
-	    pixmap = getPixmap(QStringLiteral("theme:unknown"));
-	else if( (pixgen && pixgen->type() == APixmapGenerator::Generated )
+	if( (pixgen && pixgen->type() == APixmapGenerator::Generated )
 		|| (pixmap.width() < 48 && pixmap.height() < 48) )
     	    QPixmapCache::insert(id, pixmap);
     }

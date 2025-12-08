@@ -95,17 +95,19 @@ AWizardFaceStepList::AWizardFaceStepList(QWidget *parent):
     toplay->addWidget(logo_icon, Qt::AlignHCenter);
 
     QPixmap pix_unknown = getPixmap(QStringLiteral("theme:unknown"));
+
     pix_done = getPixmap(QStringLiteral("wzface-step-done"));
-    if( pix_done.toImage() == pix_unknown.toImage() )
+    if( pix_done.isNull() || pix_done.toImage() == pix_unknown.toImage() )
 	pix_done = getPixmap(QStringLiteral("theme:check-on"));
+
     pix_current = getPixmap(QStringLiteral("wzface-step-current"));
-    if( pix_current.toImage() == pix_unknown.toImage() )
+    if( pix_current.isNull() || pix_current.toImage() == pix_unknown.toImage() )
 	pix_current = getPixmap(QStringLiteral("theme:check-off"));
+
     pix_undone = getPixmap(QStringLiteral("theme:null"));
+
     QPixmap logo_icon_pix = getPixmap(QStringLiteral("logo_48"));
-    if( logo_icon_pix.toImage() == pix_unknown.toImage() )
-	logo_icon_pix = getPixmap(QStringLiteral("logo_48"));
-    if( logo_icon_pix.toImage() != pix_unknown.toImage() )
+    if( !logo_icon_pix.isNull() && logo_icon_pix.toImage() != pix_unknown.toImage() )
 	logo_icon->setPixmap(logo_icon_pix);
 }
 
@@ -321,7 +323,7 @@ AWizardFace::AWizardFace(QWidget *parent, const Qt::Orientation):
     }
 
     QPixmap logo_width_pix = getPixmap(QStringLiteral("logo_width"));
-    if( logo_width_pix.toImage() != pix_unknown.toImage() ) {
+    if( !logo_width_pix.isNull() && logo_width_pix.toImage() != pix_unknown.toImage() ) {
 	logo_width->setPixmap(logo_width_pix);
 	has_logo_width_pix = true;
     } else {
