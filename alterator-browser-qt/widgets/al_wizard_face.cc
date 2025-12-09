@@ -94,20 +94,18 @@ AWizardFaceStepList::AWizardFaceStepList(QWidget *parent):
     logo_icon->setSizePolicy(QSizePolicy::Maximum, QSizePolicy::Maximum);
     toplay->addWidget(logo_icon, Qt::AlignHCenter);
 
-    QPixmap pix_unknown = getPixmap(QStringLiteral("theme:unknown"));
-
     pix_done = getPixmap(QStringLiteral("wzface-step-done"));
-    if( pix_done.isNull() || pix_done.toImage() == pix_unknown.toImage() )
+    if( pix_done.isNull() )
 	pix_done = getPixmap(QStringLiteral("theme:check-on"));
 
     pix_current = getPixmap(QStringLiteral("wzface-step-current"));
-    if( pix_current.isNull() || pix_current.toImage() == pix_unknown.toImage() )
+    if( pix_current.isNull() )
 	pix_current = getPixmap(QStringLiteral("theme:check-off"));
 
     pix_undone = getPixmap(QStringLiteral("theme:null"));
 
     QPixmap logo_icon_pix = getPixmap(QStringLiteral("logo_48"));
-    if( !logo_icon_pix.isNull() && logo_icon_pix.toImage() != pix_unknown.toImage() )
+    if( !logo_icon_pix.isNull() )
 	logo_icon->setPixmap(logo_icon_pix);
 }
 
@@ -309,9 +307,8 @@ AWizardFace::AWizardFace(QWidget *parent, const Qt::Orientation):
     menu_act_steplist = menu->addAction(getPixmap(QStringLiteral("theme:password-show-on")), tr("Show steps list"));
     connect(menu_act_steplist, &QAction::triggered, this, &AWizardFace::onStepListSwitchVisibility);
 
-    QPixmap pix_unknown = getPixmap(QStringLiteral("theme:unknown"));
     QPixmap logo_icon_pix = getPixmap(QStringLiteral("logo_48"));
-    if( logo_icon_pix.toImage() != pix_unknown.toImage() )
+    if( !logo_icon_pix.isNull() )
     {
 	logo_icon->setPixmap(logo_icon_pix);
 	has_logo_48_pix = true;
@@ -323,7 +320,7 @@ AWizardFace::AWizardFace(QWidget *parent, const Qt::Orientation):
     }
 
     QPixmap logo_width_pix = getPixmap(QStringLiteral("logo_width"));
-    if( !logo_width_pix.isNull() && logo_width_pix.toImage() != pix_unknown.toImage() ) {
+    if( !logo_width_pix.isNull() ) {
 	logo_width->setPixmap(logo_width_pix);
 	has_logo_width_pix = true;
     } else {
