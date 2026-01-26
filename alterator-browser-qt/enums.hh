@@ -64,7 +64,7 @@ enum BrowserEventType
     BrowserEventUnknown = 0,
     BrowserEventUpdate = 1,
     BrowserEventClicked = 2,
-    BrowserEventRreturnPressed = 3,
+    BrowserEventReturnPressed = 3,
     BrowserEventSelected = 4,
     BrowserEventDoubleClicked = 5,
     BrowserEventToggled = 6,

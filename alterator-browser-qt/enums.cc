@@ -63,7 +63,7 @@ Enums::Enums()
 
     str2event["udpate"]        = BrowserEventUpdate;
     str2event["clicked"]        = BrowserEventClicked;
-    str2event["return-pressed"] = BrowserEventRreturnPressed;
+    str2event["return-pressed"] = BrowserEventReturnPressed;
     str2event["selected"]       = BrowserEventSelected;
     str2event["double-clicked"] = BrowserEventDoubleClicked;
     str2event["toggled"]        = BrowserEventToggled;
