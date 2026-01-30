@@ -62,8 +62,27 @@ int main(int argc,char **argv)
 	QFile pidfile(pidfile_path);
 	if( pidfile.open(QIODevice::WriteOnly|QIODevice::Truncate) )
 	{
+	    bool force_virtual_keyboard = false;
+	    { // forcing virual keyboard
+		if( qEnvironmentVariableIsSet("FORCE_ALTERATOR_VIRTUAL_KEYBOARD") ) {
+		    force_virtual_keyboard = true;
+		} else {
+		    QFile cmdLineFile(QStringLiteral("/proc/cmdline"));
+		    if( cmdLineFile.open(QIODevice::ReadOnly) ) {
+			QString all_file(QLatin1String(cmdLineFile.readAll()));
+			QStringList tokens(all_file.trimmed().split(QRegularExpression(QStringLiteral("\\s+")), Qt::SkipEmptyParts));
+			foreach( const QString &t, tokens ) {
+			    if( t == QStringLiteral("force_alt_virt_keyboard") ) {
+				force_virtual_keyboard = true;
+				break;
+			    }
+			}
+		    }
+		}
+	    }
+
 	    bool allow_virtual_keyboard = true;
-	    {
+	    if( !force_virtual_keyboard ) {
 		if( qEnvironmentVariableIsSet("NO_ALTERATOR_VIRTUAL_KEYBOARD") ) {
 		    allow_virtual_keyboard = false;
 		} else {
@@ -80,8 +99,9 @@ int main(int argc,char **argv)
 		    }
 		}
 	    }
+
 	    int num_hw_keyboards = -1;
-	    if( allow_virtual_keyboard ) { // check hardware keyboard present
+	    if( allow_virtual_keyboard || !force_virtual_keyboard ) { // check hardware keyboard present
 	        struct udev *udev;
 	        struct udev_enumerate *enumerate;
 	        struct udev_list_entry *devices, *dev_list_entry;
@@ -112,7 +132,7 @@ int main(int argc,char **argv)
 		    qWarning("Can't create udev handle.");
 		}
 	    }
-	    if( num_hw_keyboards == 0 && allow_virtual_keyboard ) {
+	    if( force_virtual_keyboard || (num_hw_keyboards <= 0 && allow_virtual_keyboard) ) {
 		// try to use virtual keyboard
 		qputenv("QT_IM_MODULE", "qtvirtualkeyboard");
 	    }
