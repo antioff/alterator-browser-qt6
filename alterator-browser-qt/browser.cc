@@ -351,21 +351,30 @@ void Browser::showHelp()
 
 void Browser::keyPressEvent(QKeyEvent* e)
 {
-    switch( e->key() )
-    {
-	case Qt::Key_F1:
+    QKeyCombination kc = e->keyCombination();
+    if ( (Qt::ControlModifier | Qt::Key_Minus) == kc ) {
+	fontSizeDecrease();
+    } else if( (Qt::ControlModifier | Qt::Key_Equal) == kc || (Qt::ControlModifier | Qt::Key_Plus) == kc ) {
+	fontSizeIncrease();
+    } else if ( (Qt::ControlModifier | Qt::Key_0) == kc ) {
+	fontSizeReset();
+    } else {
+	switch( e->key() )
 	{
-	    if( help_available )
-		QTimer::singleShot(0, help_browser, &HelpBrowser::exec);
-	    break;
+	    case Qt::Key_F1:
+	    {
+		if( help_available )
+		    QTimer::singleShot(0, help_browser, &HelpBrowser::exec);
+		break;
+	    }
+	    case Qt::Key_Print:
+	    {
+		takeScreenShot();
+		break;
+	    }
+	    default:
+		BrowserBase::keyPressEvent(e);
 	}
-	case Qt::Key_Print:
-	{
-	    takeScreenShot();
-	    break;
-	}
-	default:
-	    BrowserBase::keyPressEvent(e);
     }
 }
 
@@ -1188,4 +1197,49 @@ void Browser::takeScreenShot(QWidget *wnd2) {
 	    qWarning("Screenshot is null pixmap.");
 	}
     }
+}
+
+void Browser::fontSizeIncrease()
+{
+    fontResize(1);
+}
+
+void Browser::fontSizeDecrease()
+{
+    fontResize(-1);
+}
+
+void Browser::fontSizeReset()
+{
+    if( m_font_size_before_resize > 0) {
+	fontSetSize(m_font_size_before_resize);
+    }
+}
+
+int Browser::fontSizeCurrent() {
+    int sz;
+    QFont fnt = QApplication::font();
+    sz = fnt.pointSize();
+    if( sz <= 0 ) { // fallback
+	sz = 10;
+    }
+    return sz;
+}
+
+void Browser::fontSetSize(int sz)
+{
+    if( m_font_size_before_resize <= 0 ) {
+	m_font_size_before_resize = fontSizeCurrent();
+    }
+    if( sz > 0 ) {
+	QFont fnt = QApplication::font();
+	fnt.setPointSize(sz);
+	QApplication::setFont(fnt);
+	qApp->setStyleSheet(qApp->styleSheet());
+    }
+}
+
+void Browser::fontResize(int addon)
+{
+    fontSetSize(fontSizeCurrent() + addon);
 }

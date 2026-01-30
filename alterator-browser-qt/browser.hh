@@ -66,6 +66,9 @@ public Q_SLOTS:
     void onStopBusySplash();
     void onSplashMessageRequest(const QString& msg);
     void takeScreenShot(QWidget *wnd2 = nullptr);
+    void fontSizeIncrease();
+    void fontSizeDecrease();
+    void fontSizeReset();
 
 protected:
     virtual void keyPressEvent(QKeyEvent*);
@@ -95,6 +98,7 @@ private:
     QWidget *central_widget;
     QStackedLayout *central_layout;
     QMap<QWidget*,QWidget*> popups;
+    int m_font_size_before_resize = -1;
 
     void splashStart();
     void splashStop();
@@ -112,6 +116,9 @@ private:
     void onEventRequest(const QString& id,const QString& value);
     void onMessageBoxRequest(const QString& type, const QString& title,  const QString& message, QDialogButtonBox::StandardButtons buttons);
     void onFileSelectRequest(const QString& title, const QString& dir, const QString& type, const QString& mask);
+    void fontResize(int);
+    void fontSetSize(int sz);
+    int fontSizeCurrent();
 
 private Q_SLOTS:
     void onInternalSplashMessage(const QString& msg);

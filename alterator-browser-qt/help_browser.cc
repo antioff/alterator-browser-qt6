@@ -41,8 +41,8 @@ HelpWidget::HelpWidget(QWidget *parent):
     QMenu *menu_session = new QMenu(tr("Session"), menu_bar);
     QMenu *menu_help = new QMenu(tr("Help"), menu_bar);
     menu_bar->addMenu(menu_session);
-    menu_bar->addAction(tr("Font%1").arg(QStringLiteral("+")), this, &HelpWidget::fontPlus);
-    menu_bar->addAction(tr("Font%1").arg(QStringLiteral("-")), this, &HelpWidget::fontMinus);
+    menu_bar->addAction(tr("Font%1").arg(QStringLiteral("+")), g_browser, &Browser::fontSizeIncrease);
+    menu_bar->addAction(tr("Font%1").arg(QStringLiteral("-")), g_browser, &Browser::fontSizeDecrease);
     menu_bar->addMenu(menu_help);
     menu_session->addAction(QApplication::style()->standardIcon(QStyle::SP_DialogCancelButton), tr("Quit"), g_browser, &Browser::quitAppAsk);
     menu_help->addAction(getPixmap(QStringLiteral("logo_16")), tr("About"), g_browser, &Browser::about);
@@ -115,40 +115,6 @@ void HelpWidget::execLink(const QUrl &url)
 void HelpWidget::onButtonPressed(QAbstractButton *btn)
 {
     Q_EMIT finished( buttonBox->standardButton(btn) );
-}
-
-void HelpWidget::fontPlus()
-{
-    fontResize(1);
-}
-
-void HelpWidget::fontMinus()
-{
-    fontResize(-1);
-}
-
-void HelpWidget::fontResize(int addon)
-{
-    QFont fnt = QApplication::font();
-    int sz = fnt.pointSize();
-    if( sz > 0 ) {
-	fnt.setPointSize(sz+addon);
-    } else {
-	sz = fnt.pixelSize();
-	if( sz > 0 ) {
-	    fnt.setPixelSize(sz+addon);
-	} else {
-	    sz = fnt.pointSizeF();
-	    if( sz > 0 ) {
-		fnt.setPointSizeF(sz+addon);
-	    } else {
-		// fallback
-		fnt.setPointSize(10);
-	    }
-	}
-    }
-    QApplication::setFont(fnt);
-    qApp->setStyleSheet(qApp->styleSheet());
 }
 
 // HelpBrowser
