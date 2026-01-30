@@ -100,6 +100,7 @@ __EOF__
 %changelog
 * Fri Jan 30 2026 Sergey V Turchin <zerg at altlinux dot org> 3.7.5-alt1
 - allow to force virtual keyboard
+- setAccessibleName() for text labels
 
 * Tue Dec 09 2025 Sergey V Turchin <zerg at altlinux dot org> 3.7.4-alt1
 - fix wizardface menu button

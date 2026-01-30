@@ -4,7 +4,10 @@
 void alLabel::setAttr(const QString& name,const QString& value)
 {
 	if (QStringLiteral("value") == name || QStringLiteral("text") == name)
+	{
 		wnd_->setText(value);
+		wnd_->setAccessibleName(value);
+	}
 	else if (QStringLiteral("text-wrap") == name)
 		wnd_->setWordWrap(value == QStringLiteral("true"));
 	else if (QStringLiteral("pixmap") == name)
