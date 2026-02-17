@@ -1230,8 +1230,14 @@ void Browser::fontSetSize(int sz)
 {
     if( m_font_size_before_resize <= 0 ) {
 	m_font_size_before_resize = fontSizeCurrent();
+	if( m_font_size_before_resize < 5 ) {
+	    m_font_size_before_resize = 5;
+	}
+	if( m_font_size_before_resize >= 64 ) {
+	    m_font_size_before_resize = 64;
+	}
     }
-    if( sz > 0 ) {
+    if( sz >= 5 && sz <= 64 ) {
 	QFont fnt = QApplication::font();
 	fnt.setPointSize(sz);
 	QApplication::setFont(fnt);
