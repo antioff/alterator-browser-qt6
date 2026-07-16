@@ -7,6 +7,7 @@ AFileSelect::AFileSelect(QWidget *parent, const Qt::Orientation):
     AWidget<QWidget>(parent)
 {
     lay = new QHBoxLayout(this);
+    lay->setContentsMargins(0, 0, 0, 0);
     lineedit = new QLineEdit(this);
     btn = new QPushButton(this);
     btn->setIcon(getPixmap(QStringLiteral("theme:directory")));
