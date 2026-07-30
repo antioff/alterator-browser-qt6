@@ -16,6 +16,8 @@
 #include <QResource>
 #include <QMovie>
 #include <QFileDialog>
+#include <QGraphicsOpacityEffect>
+#include <QPropertyAnimation>
 #include <QScreen>
 
 #include "global.hh"
@@ -1093,7 +1095,29 @@ void Browser::popupAdd(QWidget *pop, PopupAddType popup_type)
     popups[pop] = widget_to_add;
 
     if( popup_type == PopupDialog )
+    {
+	QRect target = widget_to_add->geometry();
+        QRect start = target.translated(0, target.height());
+        QGraphicsOpacityEffect *effect = new QGraphicsOpacityEffect(widget_to_add);
+        effect->setOpacity(0);
+        widget_to_add->setGraphicsEffect(effect);
+        widget_to_add->setGeometry(start);
+
+        QPropertyAnimation *geometry = new QPropertyAnimation(widget_to_add, "geometry", widget_to_add);
+        geometry->setDuration(200);
+        geometry->setEasingCurve(QEasingCurve::OutCubic);
+        geometry->setStartValue(start);
+        geometry->setEndValue(target);
+        QPropertyAnimation *opacity = new QPropertyAnimation(effect, "opacity", widget_to_add);
+        opacity->setDuration(200);
+        opacity->setEasingCurve(QEasingCurve::OutCubic);
+        opacity->setStartValue(0.0);
+        opacity->setEndValue(1.0);
+        geometry->start(QAbstractAnimation::DeleteWhenStopped);
+        opacity->start(QAbstractAnimation::DeleteWhenStopped);
+
 	pop->setFocus();
+    }
 }
 
 void Browser::popupRemove(QWidget *p)
