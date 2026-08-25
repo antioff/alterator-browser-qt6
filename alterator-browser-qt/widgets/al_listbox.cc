@@ -81,9 +81,12 @@ void AListBox::keyPressEvent(QKeyEvent * e)
     if ((e->key() == Qt::Key_Space))
     {
 	QTreeWidgetItem *ci = currentItem();
-	if( ci )
-	    ci->setSelected(!ci->isSelected());
-        Q_EMIT spaceBtnPressed();
+	if( ci ) {
+	    if( !((list_type == RadioListBox || list_type == ListBox) && ci->isSelected()) ) {
+		ci->setSelected(!ci->isSelected());
+        	Q_EMIT spaceBtnPressed();
+    	    }
+        }
     }
     else
 	QTreeWidget::keyPressEvent(e);
