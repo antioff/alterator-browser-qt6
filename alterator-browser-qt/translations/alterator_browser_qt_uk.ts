@@ -59,7 +59,7 @@
     <message>
         <location filename="../widgets/al_wizard_face.cc" line="731"/>
         <source>%1: press F12 or Enter</source>
-        <translation type="unfinished"></translation>
+        <translation>%1: натисніть F12 або Enter</translation>
     </message>
     <message>
         <location filename="../widgets/al_wizard_face.cc" line="988"/>
@@ -88,22 +88,22 @@
     <message>
         <location filename="../browser.cc" line="285"/>
         <source>Alterator Browser %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Alterator Browser %1</translation>
     </message>
     <message>
         <location filename="../browser.cc" line="1151"/>
         <source>Images will be found at&lt;br/&gt;&lt;strong&gt;/root/.install-log/&lt;/strong&gt;&lt;br/&gt;after install. Now saved to&lt;br/&gt;&lt;strong&gt;%1&lt;/strong&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>Зображення будуть доступні в&lt;br/&gt;&lt;strong&gt;/root/.install-log/&lt;/strong&gt;&lt;br/&gt;після встановлення. Зараз зберігаються в&lt;br/&gt;&lt;strong&gt;%1&lt;/strong&gt;</translation>
     </message>
     <message>
         <location filename="../browser.cc" line="1164"/>
         <source>Screenshot</source>
-        <translation type="unfinished"></translation>
+        <translation>Знімок екрана</translation>
     </message>
     <message>
         <location filename="../browser.cc" line="1154"/>
         <source>Path: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Шлях: %1</translation>
     </message>
     <message>
         <source>Alterator Browser</source>
@@ -134,7 +134,7 @@
         <location filename="../help_browser.cc" line="43"/>
         <location filename="../help_browser.cc" line="44"/>
         <source>Font%1</source>
-        <translation type="unfinished"></translation>
+        <translation>Шрифт%1</translation>
     </message>
     <message>
         <location filename="../help_browser.cc" line="46"/>
@@ -204,7 +204,7 @@
     <message>
         <location filename="../widgets/al_displaysize.cc" line="12"/>
         <source>unknown</source>
-        <translation type="unfinished"></translation>
+        <translation>невідомо</translation>
     </message>
 </context>
 </TS>
