@@ -88,7 +88,7 @@
     <message>
         <location filename="../browser.cc" line="285"/>
         <source>Alterator Browser %1</source>
-        <translation></translation>
+        <translation>Alterator Browser %1</translation>
     </message>
     <message>
         <location filename="../browser.cc" line="1151"/>
