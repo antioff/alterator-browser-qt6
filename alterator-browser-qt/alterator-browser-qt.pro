@@ -50,7 +50,8 @@ TRANSLATIONS = \
     translations/alterator_browser_qt_uk.ts \
     translations/alterator_browser_qt_be.ts \
     translations/alterator_browser_qt_tt.ts \
-    translations/alterator_browser_qt_kk.ts
+    translations/alterator_browser_qt_kk.ts \
+    translations/alterator_browser_qt_pt_BR.ts
 
 target.path = /usr/bin/
 INSTALLS += target
