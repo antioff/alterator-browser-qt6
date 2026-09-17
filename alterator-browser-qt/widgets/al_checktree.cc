@@ -262,6 +262,7 @@ void alCheckTree::setAttr(const QString& name,const QString& value)
 	    QStringList data(value.split(QLatin1Char(';'), Qt::KeepEmptyParts));
 	    wnd_->addRow(data);
 	    wnd_->blockSignals(false);
+	    wnd_->viewport()->update();
 	}
 	else if (QStringLiteral("rows") == name)
 	{
@@ -269,6 +270,7 @@ void alCheckTree::setAttr(const QString& name,const QString& value)
 	    QStringList data(value.split(QLatin1Char(';'), Qt::KeepEmptyParts));
 	    wnd_->setRows(data);
 	    wnd_->blockSignals(false);
+	    wnd_->viewport()->update();
 	}
 	else if (QStringLiteral("rows-clear") == name)
 	{
@@ -320,6 +322,7 @@ void alCheckTree::setAttr(const QString& name,const QString& value)
 		}
 	    }
 	    wnd_->blockSignals(false);
+	    wnd_->viewport()->update();
 	}
 	else if (QStringLiteral("current") == name)
 	{
