@@ -43,6 +43,7 @@ void AComboBox::focusOutEvent(QFocusEvent* e)
 	if( text_changed_ )
 	    Q_EMIT editingFinished();
     }
+    QComboBox::focusOutEvent(e);
 }
 
 void AComboBox::focusInEvent(QFocusEvent *e)
