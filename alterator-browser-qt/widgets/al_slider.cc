@@ -16,14 +16,16 @@ ASlider::ASlider(QWidget *parent, const Qt::Orientation):
 
 ASlider::~ASlider() {}
 
-void ASlider::focusInEvent(QFocusEvent*)
+void ASlider::focusInEvent(QFocusEvent *e)
 {
     old_value = value();
+    QSlider::focusInEvent(e);
 }
 
-void ASlider::focusOutEvent(QFocusEvent*)
+void ASlider::focusOutEvent(QFocusEvent *e)
 {
     checkValueReallyChanged();
+    QSlider::focusOutEvent(e);
 }
 
 void ASlider::onValueChange(int)
