@@ -220,6 +220,7 @@ void Browser::stop()
 	settings.setValue(QStringLiteral("main_window_height"), geom.height());
 	settings.endGroup();
     }
+    quitAppManaged(0);
 }
 
 bool Browser::quitApp(int answ)

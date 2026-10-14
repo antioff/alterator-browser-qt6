@@ -20,7 +20,7 @@ alWidget::alWidget(AlteratorWidgetType type, const QString& id,const QString& pa
 alWidget::~alWidget()
 {
     g_widgetlist->removeFromListById(getId());
-    if( o_wnd_ && !wnd_destroyed)
+    if( !wnd_destroyed && o_wnd_ )
     {
 	g_widgetlist->groupRemove(this);
 	o_wnd_->deleteLater();
