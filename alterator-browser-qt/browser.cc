@@ -19,6 +19,8 @@
 #include <QGraphicsOpacityEffect>
 #include <QPropertyAnimation>
 #include <QScreen>
+#include <QInputMethod>
+#include <QScrollArea>
 
 #include "global.hh"
 #include "widgets.hh"
@@ -100,7 +102,22 @@ Browser::Browser():
     central_widget = new QWidget(this);
     central_layout = new QStackedLayout(central_widget);
     central_layout->setStackingMode(QStackedLayout::StackAll);
+    central_layout->getContentsMargins(&m_central_margin_left, &m_central_margin_top,
+                                       &m_central_margin_right, &m_central_margin_bottom);
     setCentralWidget(central_widget);
+
+    // The desktop Qt Virtual Keyboard is an overlay and does not resize QWidget
+    // windows. Reserve the covered part of the client area so layouts (and, in
+    // particular, their scroll areas) keep the focused editor above it.
+    QInputMethod *input_method = QGuiApplication::inputMethod();
+    connect(input_method, &QInputMethod::visibleChanged,
+            this, &Browser::updateVirtualKeyboardGeometry);
+    connect(input_method, &QInputMethod::keyboardRectangleChanged,
+            this, &Browser::updateVirtualKeyboardGeometry);
+    connect(qApp, &QApplication::focusChanged, this,
+            [this](QWidget *, QWidget *) {
+                QTimer::singleShot(0, this, &Browser::updateVirtualKeyboardGeometry);
+            });
 
     if( haveWindowManager() )
     {
@@ -155,6 +172,54 @@ Browser::Browser():
 
 Browser::~Browser()
 {
+}
+
+void Browser::updateVirtualKeyboardGeometry()
+{
+    if( !central_layout || !central_widget )
+        return;
+
+    int keyboard_overlap = 0;
+    QInputMethod *input_method = QGuiApplication::inputMethod();
+    QWidget *focus = QApplication::focusWidget();
+
+    // keyboardRectangle is expressed in coordinates of the active window.
+    // Only alter our layout when the current editor actually belongs to it.
+    if( input_method->isVisible() && focus &&
+        (focus == this || isAncestorOf(focus)) )
+    {
+        QRect keyboard_rect = input_method->keyboardRectangle().toAlignedRect();
+        if( !keyboard_rect.isEmpty() )
+        {
+            keyboard_rect.translate(mapToGlobal(QPoint(0, 0)));
+            const QRect central_rect(central_widget->mapToGlobal(QPoint(0, 0)),
+                                     central_widget->size());
+            keyboard_overlap = central_rect.intersected(keyboard_rect).height();
+        }
+    }
+
+    central_layout->setContentsMargins(m_central_margin_left, m_central_margin_top,
+                                       m_central_margin_right,
+                                       m_central_margin_bottom + keyboard_overlap);
+    QTimer::singleShot(0, this, &Browser::ensureFocusedWidgetVisible);
+}
+
+void Browser::ensureFocusedWidgetVisible()
+{
+    QInputMethod *input_method = QGuiApplication::inputMethod();
+    QWidget *focus = QApplication::focusWidget();
+    if( !input_method->isVisible() || !focus ||
+        (focus != this && !isAncestorOf(focus)) )
+        return;
+
+    for( QWidget *parent = focus->parentWidget(); parent; parent = parent->parentWidget() )
+    {
+        if( QScrollArea *scroll = qobject_cast<QScrollArea *>(parent) )
+        {
+            scroll->ensureWidgetVisible(focus, 12, 12);
+            break;
+        }
+    }
 }
 
 QString Browser::createTmpDir(const QString& tmp)

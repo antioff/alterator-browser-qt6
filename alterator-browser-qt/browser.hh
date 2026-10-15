@@ -99,7 +99,13 @@ private:
     QStackedLayout *central_layout;
     QMap<QWidget*,QWidget*> popups;
     int m_font_size_before_resize = -1;
+    int m_central_margin_left = 0;
+    int m_central_margin_top = 0;
+    int m_central_margin_right = 0;
+    int m_central_margin_bottom = 0;
 
+    void updateVirtualKeyboardGeometry();
+    void ensureFocusedWidgetVisible();
     void splashStart();
     void splashStop();
     void loadBranding();
