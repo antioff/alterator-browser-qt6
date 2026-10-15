@@ -10,6 +10,8 @@
 #include <QQueue>
 #include <QMutex>
 
+#include <atomic>
+
 #include "sax.hh"
 #include "messagebox.hh"
 #include "enums.hh"
@@ -115,8 +117,8 @@ private:
     QTimer *islong_timer;
     QString sessionId;
     QString userId;
-    bool destruction;
-    bool is_processing;
+    std::atomic_bool destruction;
+    std::atomic_bool is_processing;
 
     AlteratorRequestParamData makeRequestParamData(AlteratorRequestParamDataType type, const QString& str);
     bool setRequestActionParamData(Attributes_t &xmlattrs, const QString &xmlattrname, AlteratorRequestAction &action, const QString &attrname, AlteratorRequestParamDataType dtype);

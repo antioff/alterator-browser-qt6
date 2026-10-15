@@ -34,6 +34,9 @@ Connection::Connection(QObject *parent):
 
 Connection::~Connection()
 {
+    prepareQuit();
+    terminate();
+    wait();
 }
 
 void Connection::restartIsLongTimer()
