@@ -36,7 +36,7 @@ Connection::~Connection()
 {
     prepareQuit();
     terminate();
-    wait();
+    wait(300);
 }
 
 void Connection::restartIsLongTimer()
