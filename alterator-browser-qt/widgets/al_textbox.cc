@@ -1,7 +1,5 @@
 
 #include <QFileInfo>
-#include <QProcess>
-#include <QDesktopServices>
 
 #include "utils.hh"
 #include "al_textbox.hh"

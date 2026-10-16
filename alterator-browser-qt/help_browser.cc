@@ -1,6 +1,5 @@
 
 #include <QScrollBar>
-#include <QProcess>
 #include <QApplication>
 #include <QFileInfo>
 #include <QDesktopServices>
