@@ -21,6 +21,7 @@
 #include <QScreen>
 #include <QInputMethod>
 #include <QScrollArea>
+#include <QPointer>
 
 #include "global.hh"
 #include "widgets.hh"
@@ -541,6 +542,7 @@ void Browser::onAlteratorRequest(const AlteratorRequest& request)
 {
     QList<QString> tab_order_parents;
     QMap<QString, QMap<int,QWidget*> > tab_order_list;
+    QList<QPointer<AWizardFace>> transitioning_faces;
 
     if( request.flags & AlteratorRequestBlocking )
     {
@@ -612,7 +614,15 @@ void Browser::onAlteratorRequest(const AlteratorRequest& request)
 	    }
 	    case AlteratorRequestClean:
 	    {
-		onCleanRequest(request.attr.value(QStringLiteral("widget-id")).s);
+		const QString id = request.attr.value(QStringLiteral("widget-id")).s;
+		alWidget *widget = g_widgetlist->alWidgetById(id);
+		if (widget && widget->type() == WWizardFace) {
+		    auto *face = static_cast<AWizardFace*>(widget->getWidget());
+		    face->beginViewTransition();
+		    if (!transitioning_faces.contains(face))
+			transitioning_faces.append(face);
+		}
+		onCleanRequest(id);
 		break;
 	    }
 	    case AlteratorRequestEvent:
@@ -692,6 +702,9 @@ void Browser::onAlteratorRequest(const AlteratorRequest& request)
 	    w->show();
     }
 
+    for (const QPointer<AWizardFace> &face : transitioning_faces)
+        if (face)
+            face->endViewTransition();
 }
 
 alWidget* Browser::onNewRequest(const AlteratorRequestActionAttrs &attr)

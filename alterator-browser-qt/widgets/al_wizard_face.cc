@@ -1,6 +1,47 @@
 
 #include <QHelpEvent>
 #include <QScrollBar>
+#include <QPainter>
+#include <QVariantAnimation>
+
+namespace {
+class ViewSlideOverlay : public QWidget
+{
+public:
+    ViewSlideOverlay(QWidget *parent, const QPixmap &oldImage, const QPixmap &newImage):
+        QWidget(parent), oldImage(oldImage), newImage(newImage)
+    {
+        setAttribute(Qt::WA_TransparentForMouseEvents);
+        parent->installEventFilter(this);
+    }
+
+    void setProgress(qreal value) { progress = value; update(); }
+
+protected:
+    bool eventFilter(QObject *object, QEvent *event) override
+    {
+        if (object == parentWidget() && event->type() == QEvent::Resize) {
+            hide();
+            deleteLater();
+        }
+        return QWidget::eventFilter(object, event);
+    }
+
+    void paintEvent(QPaintEvent *) override
+    {
+        QPainter painter(this);
+        painter.fillRect(rect(), palette().brush(QPalette::Window));
+        const int shift = qRound(width() * progress);
+        painter.drawPixmap(-shift, 0, oldImage);
+        painter.drawPixmap(width() - shift, 0, newImage);
+    }
+
+private:
+    QPixmap oldImage;
+    QPixmap newImage;
+    qreal progress = 0;
+};
+}
 
 #include "global.hh"
 #include "widgets.hh"
@@ -725,6 +766,66 @@ void AWizardFace::clearSteps()
 QWidget* AWizardFace::getViewWidget()
 {
     return view_widget;
+}
+
+void AWizardFace::beginViewTransition()
+{
+    if (transition_overlay) {
+        delete transition_overlay;
+        transition_overlay = nullptr;
+    }
+    outgoing_view = QPixmap();
+    QWidget *viewport = scroll->viewport();
+    if (viewport->isVisible() && viewport->width() > 0 && viewport->height() > 0
+        && view_widget->layout() && view_widget->layout()->count() > 0)
+        outgoing_view = viewport->grab();
+}
+
+void AWizardFace::endViewTransition()
+{
+    QLayout *layout = view_widget->layout();
+    bool hasIncomingWidgets = false;
+    for (QWidget *child : view_widget->findChildren<QWidget*>(QString(), Qt::FindDirectChildrenOnly)) {
+        if (!child->isHidden()) {
+            hasIncomingWidgets = true;
+            break;
+        }
+    }
+    if (outgoing_view.isNull() || !view_widget->isVisible() || !layout || !hasIncomingWidgets) {
+        outgoing_view = QPixmap();
+        return;
+    }
+
+    QWidget *viewport = scroll->viewport();
+    layout->activate();
+    view_widget->updateGeometry();
+    const QPixmap incoming = viewport->grab();
+    if (incoming.size() != outgoing_view.size()) {
+        outgoing_view = QPixmap();
+        return;
+    }
+
+    auto *overlay = new ViewSlideOverlay(viewport, outgoing_view, incoming);
+    outgoing_view = QPixmap();
+    transition_overlay = overlay;
+    overlay->setGeometry(viewport->rect());
+    overlay->show();
+    overlay->raise();
+
+    auto *animation = new QVariantAnimation(overlay);
+    animation->setDuration(280);
+    animation->setStartValue(0.0);
+    animation->setEndValue(1.0);
+    animation->setEasingCurve(QEasingCurve::InOutCubic);
+    connect(animation, &QVariantAnimation::valueChanged, overlay,
+            [overlay](const QVariant &value) { overlay->setProgress(value.toReal()); });
+    connect(animation, &QVariantAnimation::finished, overlay, [this, overlay]() {
+        if (transition_overlay == overlay)
+            transition_overlay = nullptr;
+        overlay->hide();
+        overlay->deleteLater();
+    });
+    animation->start();
 }
 
 void AWizardFace::setActionToolTip(const QString &key, const QString &txt_in)

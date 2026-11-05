@@ -7,6 +7,7 @@
 #include <QMenu>
 #include <QScrollArea>
 #include <QToolButton>
+#include <QPointer>
 
 #include "enums.hh"
 #include "widgets.hh"
@@ -90,6 +91,8 @@ public:
 
     void setTitle( const QString &value);
     QWidget* getViewWidget();
+    void beginViewTransition();
+    void endViewTransition();
     void cleanRequest();
     QString currentAction();
     int currentStep();
@@ -123,6 +126,8 @@ private:
     QScrollArea *scroll;
     QFrame* bottom_widget;
     QWidget* view_widget;
+    QPixmap outgoing_view;
+    QPointer<QWidget> transition_overlay;
     QFrame* title_widget;
     QLabel* title_icon;
     QLabel* title_text;
