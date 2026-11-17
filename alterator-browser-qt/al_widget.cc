@@ -70,6 +70,11 @@ void alWidget::setAttr(const QString& name,const QString& value)
 	}
 	else if (QStringLiteral("widget-name") == name)
 		setObjectName(value);
+	else if (QStringLiteral("a11y-name") == name) {
+	    if(w) {
+		w->setAccessibleName(value);
+	    }
+	}
 	else if (QStringLiteral("name") == name)
 	{
 	    if(w)
