@@ -34,6 +34,7 @@ Popup::Popup(QWidget *parent, bool title, bool winexpand, bool winclose, bool wi
 
     view_widget = new QWidget(this);
     view_widget->setObjectName(QStringLiteral("popup_view"));
+    view_widget->setFocus();
 
     title_txt->setVisible(has_title);
     title_separator->setVisible(has_title || has_winexpand || has_winclose);
