@@ -1,4 +1,3 @@
-
 #include "browser.hh"
 
 #include "al_widget.hh"
