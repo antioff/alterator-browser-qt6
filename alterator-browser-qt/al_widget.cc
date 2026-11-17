@@ -82,6 +82,9 @@ void alWidget::setAttr(const QString& name,const QString& value)
 		group_ = value;
 		w->setProperty("altgroup", value);
 		g_widgetlist->groupAdd(this);
+		if( w->accessibleName().isEmpty() ) {
+		    w->setAccessibleName(value);
+		}
 	    }
 	}
 	else if (QStringLiteral("tooltip") == name)
