@@ -209,6 +209,7 @@ int Popup::exec()
 void Popup::setPopupTitle(const QString &txt)
 {
     title_txt->setText(txt);
+    setAccessibleName(txt);
     if( txt.isEmpty() )
 	has_title = false;
     else
