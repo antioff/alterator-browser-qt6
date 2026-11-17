@@ -117,10 +117,13 @@ void alWidget::setAttr(const QString& name,const QString& value)
 	    if(w)
 	    {
 		Popup *p = qobject_cast<Popup*>(w);
-		if( p )
+		if( p ) {
 		    p->setPopupTitle(value);
-		else
+		    // setPopupTitle() have setAccessibleName
+		} else {
 		    w->window()->setWindowTitle(value);
+		    w->setAccessibleName(value);
+		}
 	    }
 	}
 	else if (QStringLiteral("max-width") == name)
