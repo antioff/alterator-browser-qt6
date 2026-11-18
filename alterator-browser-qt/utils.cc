@@ -7,6 +7,7 @@
 #include <QProcess>
 #include <QDesktopServices>
 #include <QRandomGenerator>
+#include <QAccessible>
 
 #include "messagebox.hh"
 #include "browser.hh"
@@ -261,5 +262,13 @@ QString getRandomString(int sz)
 	result.append(QLatin1Char(dict.at(index)));
     }
     return result;
+}
+void a11yAnnounce(QWidget *w, const QString &txt)
+{
+   if( QAccessible::isActive() ) {
+       QAccessibleAnnouncementEvent announcement(w, txt);
+       announcement.setPoliteness(QAccessible::AnnouncementPoliteness::Assertive);
+       QAccessible::updateAccessibility(&announcement);
+   }
 }
 }

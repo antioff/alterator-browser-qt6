@@ -18,6 +18,7 @@ namespace Utils
     Qt::Orientation convertOrientation(const QString&);
     void openUrl(const QUrl &url);
     QString getRandomString(int);
+    void a11yAnnounce(QWidget*, const QString&);
 }
 
 #endif

@@ -961,11 +961,7 @@ void AWizardFace::setCurrentStep( int n )
 	QPair<QString, QString> item = steplist->value(n);
         title_icon->setPixmap(getPixmap(item.first));
 	title_text->setText(QStringLiteral("%1/%2: %3").arg(n+1).arg(steps_n).arg(item.second));
-	if( QAccessible::isActive() ) {
-	    QAccessibleAnnouncementEvent announcement(title_text, title_text->text());
-	    announcement.setPoliteness(QAccessible::AnnouncementPoliteness::Assertive);
-	    QAccessible::updateAccessibility(&announcement);
-	}
+	Utils::a11yAnnounce(title_text, title_text->text());
 	steplist->setCurrent(n);
 	current_step = n;
     }
