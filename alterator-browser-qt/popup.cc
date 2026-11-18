@@ -211,10 +211,12 @@ void Popup::setPopupTitle(const QString &txt)
 {
     title_txt->setText(txt);
     setAccessibleName(txt);
-    if( txt.isEmpty() )
+    if( txt.isEmpty() ) {
 	has_title = false;
-    else
+    } else {
 	has_title = true;
+	
+    }
     title_txt->setVisible(has_title);
     title_separator->setVisible(has_title || has_winexpand || has_winclose);
 }
