@@ -123,6 +123,9 @@ void alWidget::setAttr(const QString& name,const QString& value)
 		    w->window()->setWindowTitle(value);
 		    w->setAccessibleName(value);
 		}
+		if( !value.isEmpty() ) {
+		    Utils::a11yAnnounce(w, value);
+		}
 	    }
 	}
 	else if (QStringLiteral("max-width") == name)
