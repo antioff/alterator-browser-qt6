@@ -112,3 +112,15 @@ sisyphus). При конфликте вне spec ничего не меняет 
 - Начало spec ALT только ASCII (rpmbuild ALT не принимает spec с не-ASCII в
   первых сотнях байт), поэтому наши русские комментарии стоят ниже.
 - В комментариях spec не писать знак процента.
+
+## Зеркало на GitHub
+
+Репозиторий https://github.com/antioff/alterator-browser-qt6 (публичный: форк gear ALT под GPL),
+remote `github`. Пушатся все ветки (`afalina` и `sisyphus`) и все теги, включая теги ALT.
+Пуш веток и тегов идёт сам в конце каждой
+`~/claude-desktop/git/RPM/build-gear.sh alterator-browser-qt6` (и `./update-sources.sh -c`).
+После коммита или тега без сборки запушить руками:
+
+```bash
+~/claude-desktop/git/RPM/push-github.sh alterator-browser-qt6
+```
