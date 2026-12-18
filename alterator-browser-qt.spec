@@ -11,9 +11,17 @@
 
 Name: %bin_name
 Version: 3.7.17
-Release: alt1
+# AFALINA: пересборка пакета ALT 3.7.17-alt1 с одним патчем (см. ниже и
+# README.md рядом). Release выше alt1, чтобы apt предпочёл этот пакет.
+Release: alt1.afalina1
 
 Source:%name-%version.tar
+# AFALINA: выключить анимацию всплывающих диалогов (выезд снизу и
+# проявление из прозрачности). В VirtualBox в режиме BIOS экран переставал
+# обновляться посреди анимации: диалог «Запланированные операции» на шаге
+# разметки оставался полупрозрачным, без кнопок OK/Отмена, установщик
+# казался зависшим. Вернуть анимацию: ALTERATOR_POPUP_ANIMATION=1.
+Patch0: alterator-browser-qt6-no-popup-animation.patch
 
 Summary: Qt GUI interface driver for Alterator
 License: GPL
@@ -49,6 +57,7 @@ Qt GUI interface driver for Alterator.
 
 %prep
 %setup -q
+%patch0 -p1
 %qmake_qt6
 
 %build
@@ -98,6 +107,10 @@ __EOF__
 %_desktopdir/%{name}.desktop
 
 %changelog
+* Wed Dec 16 2026 AFALINA <root@localhost> 3.7.17-alt1.afalina1
+- disable popup dialog animation (dialog stuck half transparent
+  without buttons in VirtualBox BIOS mode)
+
 * Fri Nov 20 2026 Sergey V Turchin <zerg at altlinux dot org> 3.7.17-alt1
 - a11y announce popup dialogs
 

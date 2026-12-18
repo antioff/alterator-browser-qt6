@@ -1,2 +1,5 @@
 spec: alterator-browser-qt.spec
 tar: alterator-browser-qt name=alterator-browser-qt6-@version@
+# AFALINA: патч, выключающий анимацию всплывающих диалогов (Patch0 в spec,
+# подробности в README-AFALINA.md). Лежит в корне репозитория как есть.
+copy: alterator-browser-qt6-no-popup-animation.patch

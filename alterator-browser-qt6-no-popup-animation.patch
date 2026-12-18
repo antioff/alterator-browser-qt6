@@ -1,0 +1,21 @@
+--- alterator-browser-qt6-3.7.17.orig/browser.cc	2026-11-20 15:07:08.000000000 +0300
++++ alterator-browser-qt6-3.7.17/browser.cc	2026-12-16 12:58:56.338994493 +0300
+@@ -1173,7 +1173,17 @@
+     widget_to_add->setEnabled(true);
+     popups[pop] = widget_to_add;
+ 
+-    if( popup_type == PopupDialog )
++    // AFALINA: animation of popup dialogs (slide up + fade in) is off by default.
++    // In VirtualBox (BIOS mode) the screen stopped updating in the middle of
++    // the animation: the dialog stayed half transparent with its buttons
++    // below the visible area until something forced a redraw (Alt+Tab).
++    // Set ALTERATOR_POPUP_ANIMATION=1 to get the upstream behaviour back.
++    if( popup_type == PopupDialog && !qEnvironmentVariableIsSet("ALTERATOR_POPUP_ANIMATION") )
++    {
++	widget_to_add->update();
++	pop->setFocus();
++    }
++    else if( popup_type == PopupDialog )
+     {
+ 	QRect target = widget_to_add->geometry();
+         QRect start = target.translated(0, target.height());
