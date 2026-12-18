@@ -44,6 +44,32 @@ genbasedir --bloat --topdir=$HOME/claude-desktop/repo x86_64 aflinux
 
 ## Обновление на новую версию ALT
 
+### Скриптом
+
+```bash
+cd ~/claude-desktop/git/RPM/alterator-browser-qt6
+./update-sources.sh          # до версии из p11, если она новее нашей базы
+./update-sources.sh -s       # до новейшего тега ветки sisyphus
+./update-sources.sh -t ТЕГ   # до указанного тега ALT
+./update-sources.sh -s -c    # то же + сборка и выкладка (build-gear.sh)
+```
+
+Скрипт (`update-sources.sh` вызывает общий `../update-alt-fork.sh`):
+забирает теги ALT, вливает новый тег в ветку `afalina` (`git merge`,
+история сохраняется), собирает spec трёхсторонним слиянием (Version,
+Release и changelog из ALT, наши вставки сохраняются), ставит Release
+`<релиз ALT>.afalina1`, пишет changelog с текстом нашей правки, коммитит и
+ставит тег. Если версия не новее: `already up to date` (и пишет, что есть в
+sisyphus). При конфликте вне spec ничего не меняет и просит сделать
+вручную; при конфликте в spec оставляет слияние незавершённым с метками
+конфликта в spec.
+
+После обновления проверить сборку (ложится ли наша правка на новый код):
+`~/claude-desktop/git/RPM/build-gear.sh alterator-browser-qt6`; не собралось: поправить,
+`git commit`, `gear-create-tag -f`.
+
+### Вручную
+
 1. Забрать новые теги ALT и посмотреть, что вышло в p11:
    ```bash
    cd ~/claude-desktop/git/RPM/alterator-browser-qt6
