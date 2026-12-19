@@ -27,19 +27,19 @@ Release выше `alt1`, поэтому при сборке образа apt в�
 ## Сборка и выкладка
 
 ```bash
-cd ~/claude-desktop/git/RPM/alterator-browser-qt6
+cd ~/aflinux/git/RPM/alterator-browser-qt6
 git checkout afalina
-~/claude-desktop/git/RPM/build-gear.sh alterator-browser-qt6
+~/aflinux/git/RPM/build-gear.sh alterator-browser-qt6
 ```
 
-rpm попадает в `~/claude-desktop/repo/x86_64/RPMS.aflinux`, src.rpm в
-`~/claude-desktop/repo/srpm`. Вручную:
+rpm попадает в `~/aflinux/repo/x86_64/RPMS.aflinux`, src.rpm в
+`~/aflinux/repo/srpm`. Вручную:
 
 ```bash
 gear --hasher -- hsh --apt-config=$HOME/apt/apt.conf.p11.x86_64 --no-sisyphus-check ~/hasher_p11
-cp ~/hasher_p11/repo/x86_64/RPMS.hasher/alterator-browser-qt6-*afalina*.rpm ~/claude-desktop/repo/x86_64/RPMS.aflinux/
-cp ~/hasher_p11/repo/SRPMS.hasher/alterator-browser-qt6-*afalina*.src.rpm ~/claude-desktop/repo/srpm/
-genbasedir --bloat --topdir=$HOME/claude-desktop/repo x86_64 aflinux
+cp ~/hasher_p11/repo/x86_64/RPMS.hasher/alterator-browser-qt6-*afalina*.rpm ~/aflinux/repo/x86_64/RPMS.aflinux/
+cp ~/hasher_p11/repo/SRPMS.hasher/alterator-browser-qt6-*afalina*.src.rpm ~/aflinux/repo/srpm/
+genbasedir --bloat --topdir=$HOME/aflinux/repo x86_64 aflinux
 ```
 
 ## Обновление на новую версию ALT
@@ -47,7 +47,7 @@ genbasedir --bloat --topdir=$HOME/claude-desktop/repo x86_64 aflinux
 ### Скриптом
 
 ```bash
-cd ~/claude-desktop/git/RPM/alterator-browser-qt6
+cd ~/aflinux/git/RPM/alterator-browser-qt6
 ./update-sources.sh          # до версии из p11, если она новее нашей базы
 ./update-sources.sh -s       # до новейшего тега ветки sisyphus
 ./update-sources.sh -t ТЕГ   # до указанного тега ALT
@@ -65,14 +65,14 @@ sisyphus). При конфликте вне spec ничего не меняет 
 конфликта в spec.
 
 После обновления проверить сборку (ложится ли наша правка на новый код):
-`~/claude-desktop/git/RPM/build-gear.sh alterator-browser-qt6`; не собралось: поправить,
+`~/aflinux/git/RPM/build-gear.sh alterator-browser-qt6`; не собралось: поправить,
 `git commit`, `gear-create-tag -f`.
 
 ### Вручную
 
 1. Забрать новые теги ALT и посмотреть, что вышло в p11:
    ```bash
-   cd ~/claude-desktop/git/RPM/alterator-browser-qt6
+   cd ~/aflinux/git/RPM/alterator-browser-qt6
    git fetch origin --tags
    git log --oneline origin/p11 -5
    ```
@@ -100,8 +100,8 @@ sisyphus). При конфликте вне spec ничего не меняет 
    gear-commit
    gear-create-tag        # тег <Version>-<Release>, например 3.7.18-alt1.afalina1
    ```
-5. `~/claude-desktop/git/RPM/build-gear.sh alterator-browser-qt6`
-6. В образ пакет попадёт при следующей пересборке ISO (только по команде Антона).
+5. `~/aflinux/git/RPM/build-gear.sh alterator-browser-qt6`
+6. В образ пакет попадёт при следующей пересборке ISO.
 
 Правка только нашего патча при той же версии ALT: Release
 `alt1.afalina1` → `alt1.afalina2`, add_changelog, коммит, gear-create-tag,
@@ -118,9 +118,9 @@ sisyphus). При конфликте вне spec ничего не меняет 
 Репозиторий https://github.com/antioff/alterator-browser-qt6 (публичный: форк gear ALT под GPL),
 remote `github`. Пушатся все ветки (`afalina` и `sisyphus`) и все теги, включая теги ALT.
 Пуш веток и тегов идёт сам в конце каждой
-`~/claude-desktop/git/RPM/build-gear.sh alterator-browser-qt6` (и `./update-sources.sh -c`).
+`~/aflinux/git/RPM/build-gear.sh alterator-browser-qt6` (и `./update-sources.sh -c`).
 После коммита или тега без сборки запушить руками:
 
 ```bash
-~/claude-desktop/git/RPM/push-github.sh alterator-browser-qt6
+~/aflinux/git/RPM/push-github.sh alterator-browser-qt6
 ```
