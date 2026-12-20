@@ -1,4 +1,4 @@
-# alterator-browser-qt6 для AfLinux: gear-репозиторий с патчем AFALINA
+# alterator-browser-qt6 для AltLinux: gear-репозиторий с патчем AFALINA
 
 Клон gear-репозитория ALT `https://git.altlinux.org/gears/a/alterator-browser-qt6.git`.
 Ветка **`afalina`** = тег ALT `3.7.17-alt1` (ветка p11) + один наш коммит:
